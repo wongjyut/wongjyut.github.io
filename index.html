@@ -11,71 +11,53 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <a class="skip-link" href="#content">跳到主要内容</a>
 
-    <header class="site-header" data-header>
+    <header class="site-header">
       <div class="shell site-header__inner">
         <a class="brand" href="#top" aria-label="Yue Huang 阿越">
           <span class="brand__en" lang="en">Yue Huang</span>
-          <span class="brand__zh" lang="zh-Hans">阿越</span>
+          <span class="brand__zh">阿越</span>
         </a>
-        <nav class="nav" aria-label="页面导航">
-          <a class="btn" href="https://github.com/wongjyut" rel="me noopener noreferrer" target="_blank">
-            GitHub
-            <span class="btn__glyph" aria-hidden="true">↗</span>
-          </a>
-        </nav>
       </div>
     </header>
 
     <main id="content">
-      <section class="hero shell" id="top" aria-labelledby="hero-name">
-        <div class="hero__grid">
-          <div class="hero__copy">
-            <p class="eyebrow reveal">Personal · 个人主页</p>
-            <h1 id="hero-name" class="reveal reveal-delay-1" lang="en">Yue Huang</h1>
-            <p class="name-zh reveal reveal-delay-2" lang="zh-Hans">阿越</p>
-            <p class="intro reveal reveal-delay-3">这里是 Yue Huang（阿越）的个人主页。</p>
-            <div class="hero__actions reveal reveal-delay-3">
-              <a class="btn" href="https://github.com/wongjyut" rel="me noopener noreferrer" target="_blank">
-                访问 GitHub
-                <span class="btn__glyph" aria-hidden="true">↗</span>
-              </a>
-            </div>
+      <header class="masthead shell" id="top" aria-labelledby="masthead-name">
+        <div class="masthead__title-row">
+          <div class="masthead__titles">
+            <h1 id="masthead-name" lang="en">Yue Huang</h1>
+            <p class="masthead__alias">阿越</p>
           </div>
-
-          <div class="hero__aside reveal reveal-delay-2">
-            <div class="hero__sticker" aria-hidden="true">
-              <img
-                class="hero__sticker-img"
-                src="vendor/stick-it-up/black-cat.svg"
-                alt=""
-                width="72"
-                height="80"
-                decoding="async"
-                draggable="false"
-              >
-            </div>
-            <dl class="hero__meta">
-              <div class="meta-row">
-                <dt>Name</dt>
-                <dd><span lang="en">Yue Huang</span> / <span lang="zh-Hans">阿越</span></dd>
-              </div>
-              <div class="meta-row">
-                <dt>GitHub</dt>
-                <dd><a href="https://github.com/wongjyut" rel="me noopener noreferrer" target="_blank">github.com/wongjyut</a></dd>
-              </div>
-            </dl>
+          <div class="masthead__mark" aria-hidden="true">
+            <img
+              class="masthead__cat"
+              src="vendor/stick-it-up/black-cat.svg"
+              alt=""
+              width="88"
+              height="98"
+              decoding="async"
+              draggable="false"
+            >
           </div>
         </div>
-      </section>
+        <p class="masthead__intro">这里是 Yue Huang（阿越）的个人主页。</p>
+        <p class="masthead__action">
+          <a
+            class="text-link text-link--primary"
+            href="https://github.com/wongjyut"
+            rel="me noopener noreferrer"
+            target="_blank"
+          >github.com/wongjyut</a>
+        </p>
+      </header>
 
       <section class="preface shell" aria-labelledby="preface-title">
-        <h2 id="preface-title" class="preface__title">序</h2>
+        <h2 id="preface-title" class="preface__label">序</h2>
         <div class="preface__body">
           <p>阿越对 AI 的兴趣，背后是一个朴素的问题：能不能不把自己绷得更紧，也让想做的事往前走？</p>
           <p>他愿意把执行交给工具，却不愿把判断一并交出去。他追问依据，也叫停无谓的折腾——毕竟，工具若需要人时时操心，就未必真的带来了自由。</p>
@@ -87,21 +69,14 @@
 
     <footer class="site-footer">
       <div class="shell site-footer__inner">
-        <p><span lang="en">Yue Huang</span> / <span lang="zh-Hans">阿越</span></p>
-        <a href="https://github.com/wongjyut" rel="me noopener noreferrer" target="_blank">github.com/wongjyut</a>
+        <p><span lang="en">Yue Huang</span> / 阿越</p>
+        <a
+          class="text-link text-link--quiet"
+          href="https://github.com/wongjyut"
+          rel="me noopener noreferrer"
+          target="_blank"
+        >github.com/wongjyut</a>
       </div>
     </footer>
-
-    <script>
-      (function () {
-        var header = document.querySelector("[data-header]");
-        if (!header) return;
-        var onScroll = function () {
-          header.classList.toggle("is-scrolled", window.scrollY > 8);
-        };
-        onScroll();
-        window.addEventListener("scroll", onScroll, { passive: true });
-      })();
-    </script>
   </body>
 </html>
