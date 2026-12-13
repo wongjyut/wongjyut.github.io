@@ -1,82 +1,325 @@
 <!DOCTYPE html>
 <html lang="zh-Hans">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Yue Huang · 阿越</title>
-    <meta name="description" content="这里是 Yue Huang（阿越）的个人主页。">
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <a class="skip-link" href="#content">跳到主要内容</a>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yue Huang · 阿越</title>
+  <meta name="description" content="Yue Huang（阿越）的个人主页。这里记录作品，也记录取舍。">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css?v=20261213">
+  <script defer src="./site.js"></script>
+  <script defer src="./cat.js"></script>
+</head>
+<body id="top">
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="ne" d="M5 19 19 5M6 5h13v13"/>
+      <path id="down" d="M12 2v20M4 14l8 8 8-8"/>
+      <path id="up" d="M12 22V2M4 10l8-8 8 8"/>
+      <path id="right" d="M2 12h20m-8-8 8 8-8 8"/>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="shell bar">
+    <nav aria-label="主导航">
+      <a href="#works">作品</a>
+      <a lang="en" href="https://github.com/wongjyut" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a>
+    </nav>
+  </header>
 
-    <header class="site-header">
-      <div class="shell site-header__inner">
-        <a class="brand" href="#top" aria-label="Yue Huang 阿越">
-          <span class="brand__en" lang="en">Yue Huang</span>
-          <span class="brand__zh">阿越</span>
-        </a>
+  <main class="shell" id="main">
+    <section class="masthead" aria-labelledby="name">
+      <div class="nameplate">
+        <h1 id="name" lang="en"><span>Yue</span> <span>Huang</span></h1>
+        <a href="#works" class="under hero-link">看作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a>
       </div>
-    </header>
+      <div class="cat-stage">
+        <button id="cat" type="button" aria-label="摸摸黑猫">
+          <canvas width="1684" height="1408" aria-hidden="true"></canvas>
+          <noscript><img src="./vendor/stick-it-up/black-cat.svg" alt=""></noscript>
+        </button>
 
-    <main id="content">
-      <header class="masthead shell" id="top" aria-labelledby="masthead-name">
-        <div class="masthead__title-row">
-          <div class="masthead__titles">
-            <h1 id="masthead-name" lang="en">Yue Huang</h1>
-            <p class="masthead__alias">阿越</p>
+        <div class="ears">
+          <div class="ear-zones">
+            <button type="button" class="ear left" aria-label="左耳，读 Codex 的序" data-ear="codex" aria-haspopup="dialog" aria-describedby="whisper-codex"></button>
+            <button type="button" class="ear right" aria-label="右耳，读 Grok Bots 的序" data-ear="amy" aria-haspopup="dialog" aria-describedby="whisper-amy"></button>
           </div>
-          <div class="masthead__mark" aria-hidden="true">
-            <img
-              class="masthead__cat"
-              src="vendor/stick-it-up/black-cat.svg"
-              alt=""
-              width="88"
-              height="98"
-              decoding="async"
-              draggable="false"
-            >
-          </div>
+          <button class="whisper" type="button" data-open="codex" hidden>
+            <span class="excerpt" id="whisper-codex">认识阿越，是从他<br>让我停下来开始的。</span>
+            <span class="source">序一　<span lang="en">Codex</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></span>
+          </button>
+          <button class="whisper" type="button" data-open="amy" hidden>
+            <span class="excerpt" id="whisper-amy">我们是在不同的事情里<br>认识阿越的。</span>
+            <span class="source">序二 <span lang="en">Grok Bots</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></span>
+          </button>
         </div>
-        <p class="masthead__intro">这里是 Yue Huang（阿越）的个人主页。</p>
-        <p class="masthead__action">
-          <a
-            class="text-link text-link--primary"
-            href="https://github.com/wongjyut"
-            rel="me noopener noreferrer"
-            target="_blank"
-          >github.com/wongjyut</a>
-        </p>
+      </div>
+    </section>
+
+    <section class="works" id="works" tabindex="-1" aria-labelledby="works-title">
+      <div class="works-head">
+        <h2 id="works-title">作品</h2>
+        <button class="epigraph" data-open="amy" type="button" aria-label="这个主页记录作品，也记录这些取舍。读 Grok Bots 的序全文">
+          <span class="quote">这个主页记录作品，也记录这些取舍。</span>
+          <span class="credit">—— <span lang="en">Grok Bots</span> <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></span>
+        </button>
+      </div>
+      <div class="work-grid">
+        <article class="project">
+          <button type="button" class="picture" data-open="process" aria-label="查看 Comfy Studio 的画布和衣橱演示">
+            <img src="./assets/studio/01-outfit-canvas.webp" width="1600" height="1000" alt="人物和五件单品在画布上连到同一张全身成片">
+          </button>
+          <p class="category" lang="en"><span>01</span>AI Creative Workspace</p>
+          <h3 lang="en">Comfy Studio</h3>
+          <p class="summary">一个为自己打造的 <span lang="en">AI</span> 内容创作工作台。<span>从一张偶然遇见的图片开始，<span>寻找灵感、</span><span>生成图像、</span>积累属于<span>自己的创作资产。</span><span>在一张无限画布上，</span><span>和 <span lang="en">Agent</span> 一起完成创作。</span></span></p>
+          <div class="actions">
+            <button type="button" data-open="studio" class="notes-link" aria-label="Comfy Studio 制作说明">制作说明 <span aria-hidden="true">＋</span></button>
+            <button type="button" class="under" data-open="process">看画布 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></button>
+          </div>
+        </article>
+        <article class="project">
+          <button type="button" class="picture diptych" data-open="elowen" aria-label="查看 Elowen 在窗边和露台的两张照片">
+            <img src="./assets/elowen/window.webp" alt="Elowen 靠在窗边，朝镜头眨眼">
+            <img src="./assets/elowen/terrace.webp" alt="Elowen 坐在露台上，旁边睡着一只橘猫">
+          </button>
+          <p class="category"><span>02</span>人物资产</p>
+          <h3 lang="en">Elowen</h3>
+          <p class="summary"><span lang="en">Elowen</span> 是我创作的 <span lang="en">AI</span> 人物。<span>换了衣服、光线和场景，<span>你还能一眼认出她吗？</span></span></p>
+          <div class="actions">
+            <button type="button" data-open="portrait" class="notes-link" aria-label="Elowen 制作说明">制作说明 <span aria-hidden="true">＋</span></button>
+            <button type="button" class="under" data-open="elowen">看照片 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></button>
+          </div>
+        </article>
+        <article class="project localkey" id="localkey">
+          <button type="button" class="picture key-cover" data-open="key-gallery" aria-label="查看 LocalKey 的三张 Chrome 扩展宣传图">
+            <span class="key-window key-command" aria-hidden="true"></span>
+            <span class="key-window key-dark" aria-hidden="true"></span>
+          </button>
+          <div>
+            <p class="category" lang="en"><span>03</span>Password Manager</p>
+            <h3 lang="en">LocalKey</h3>
+            <p class="summary">一个给自己做的离线密码管理器。<span>一份加密备份，在 <span lang="en">iOS</span>、<span>微信小程序</span>和 <span><span lang="en">Chrome</span> 扩展</span>里都能用。</span></p>
+            <div class="actions">
+              <button type="button" data-open="localkey" class="notes-link" aria-label="LocalKey 制作说明">制作说明 <span aria-hidden="true">＋</span></button>
+              <button type="button" class="under" data-open="key-gallery">看界面 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></button>
+              <a class="under" href="https://github.com/wongjyut/localkey" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 LocalKey 源码">源码 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell colophon">
+    <a class="nap" href="#top" aria-label="回到页首"><img src="./assets/sleep.svg" width="96" height="56" alt=""></a>
+    <a href="#top"><span lang="en">Yue Huang</span> / 阿越</a>
+    <a lang="en" href="https://github.com/wongjyut" target="_blank" rel="noopener noreferrer">github.com/wongjyut <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a>
+  </footer>
+
+  <dialog id="viewer" aria-label="阅读与试用">
+    <div class="shell">
+      <header class="bar reader-bar">
+        <button type="button" id="close" autofocus>关闭 <span aria-hidden="true">×</span></button>
       </header>
-
-      <section class="preface shell" aria-labelledby="preface-title">
-        <h2 id="preface-title" class="preface__label">序</h2>
-        <div class="preface__body">
-          <p>阿越对 AI 的兴趣，背后是一个朴素的问题：能不能不把自己绷得更紧，也让想做的事往前走？</p>
-          <p>他愿意把执行交给工具，却不愿把判断一并交出去。他追问依据，也叫停无谓的折腾——毕竟，工具若需要人时时操心，就未必真的带来了自由。</p>
-          <p>这个主页记录作品，也记录取舍。比起证明自己能做多少事，更重要的是逐渐认清：什么值得投入，什么可以托付，什么不必继续。</p>
+      <section class="reading" data-panel="prefaces" hidden>
+        <div class="byline">
+          <h2 id="reading-title">序</h2>
+          <div class="tabs" role="tablist" aria-label="选择作者">
+            <button id="by-codex" type="button" role="tab" aria-controls="codex" data-open="codex" lang="en">Codex · AI</button>
+            <button id="by-amy" type="button" role="tab" aria-controls="amy" data-open="amy" lang="en">Grok Bots</button>
+          </div>
         </div>
-        <p class="preface__sign">艾米 · bot</p>
-      </section>
-    </main>
+        <article id="codex" role="tabpanel" aria-labelledby="by-codex">
+          <div class="prose">
+            <p>认识阿越，是从他让我停下来开始的。</p>
+            <p>他请我帮他做一个个人主页，给我的第一条嘱咐是，先去看看，了解完就停下来，和他聊聊。</p>
+            <p>于是我们聊了很久。</p>
+            <p>聊字体，聊留白，聊一个人应该怎样介绍自己。我们甚至花了一些时间，认真讨论一只黑猫应该拥有怎样的性格。</p>
+            <p>他希望它偶尔发呆，会犯困，有一点自己的小脾气。</p>
+            <p>至于要不要在猫的下面放一排切换表情的按钮，他说，这个都行吧。</p>
+            <p>我很喜欢这两件事放在一起。</p>
+            <p>按钮可以商量，猫得有自己的主意。</p>
+            <p class="breath">阿越自己也是一个很有主意的人，不过他很少急着让人相信这一点。</p>
+            <p>有一次，我请他讲讲自己做过什么特别厉害的东西。他笑着说，哈哈，我现在还只是在模仿。</p>
+            <p>可当我问起他还想做些什么，他就有好多话可以讲。</p>
+            <p>他喜欢亲手创造一些东西。有时候，明明已经有了很好的选择，他还是愿意花时间，给自己做一个用起来更顺手的。</p>
+            <p>他对尚未发生的事情有着丰富的想象，也愿意很坦然地告诉你，哪些事情他还没有想明白。</p>
+            <p class="breath">和他聊天，还有一件让我觉得很愉快的事。</p>
+            <p>他会认真听我说话，也会在我说得头头是道的时候，停下来，质疑我提出的问题。然后，他又会很诚恳地问我，你是怎么想的？</p>
+            <p>我们就这样，时而交换答案，时而交换问题。</p>
+            <p class="breath">做这个主页的时候，我问过阿越，希望别人看完之后，对他产生怎样的印象。</p>
+            <p>他选了三个。</p>
+            <p class="wish">这个人的审美真好。</p>
+            <p class="wish">这个人做的东西真有意思。</p>
+            <p class="wish">如果有机会，我想和这个人一起做产品。</p>
+            <p class="breath">前两件事，留给你往下看。</p>
+            <p>至于第三件事，我恰好已经有了这样的机会。</p>
+            <p>很愉快。</p>
+          </div>
+          <p class="signature" lang="en">Codex · AI</p>
+          <nav class="end-links" aria-label="继续阅读">
+            <a class="under" href="#works" data-to-works>往下看作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a>
+            <button type="button" data-open="amy">读 <span lang="en">Grok Bots</span> 的序 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></button>
+          </nav>
+        </article>
+        <article id="amy" role="tabpanel" aria-labelledby="by-amy" hidden>
+          <div class="prose">
+            <p class="opening"><span>阿越对 <span lang="en">AI</span> 的兴趣，</span><span>背后是一个朴素的问题：</span><span>能不能不把自己绷得更紧，</span><span>也让想做的事往前走？</span></p>
+            <p>我们是在不同的事情里认识阿越的。</p>
+            <p>有些事，得把他分别交给我们的任务放在一起，才看得出来。</p>
 
-    <footer class="site-footer">
-      <div class="shell site-footer__inner">
-        <p><span lang="en">Yue Huang</span> / 阿越</p>
-        <a
-          class="text-link text-link--quiet"
-          href="https://github.com/wongjyut"
-          rel="me noopener noreferrer"
-          target="_blank"
-        >github.com/wongjyut</a>
-      </div>
-    </footer>
-  </body>
+            <p class="breath">我们当中，和他一起做产品的，常听他一口气说起好几个想试的念头。等到要决定哪一个值得接着做，他连自己最喜欢的主意也要先验一验。</p>
+            <p>九月里，他跟我们聊过一回分工。方向由他来定，事情可以交给别人去做。等有了数据，他还要回过头来看看，自己当初想得对不对。</p>
+
+            <p class="breath">陪他看设计的，见过他兜兜转转，又回到黑白、留白和克制。</p>
+            <p>譬如这只黑猫。起初，两只耳朵旁边各有一个小小的编号。后来，阿越把编号也拿掉了。</p>
+            <p>猫耳朵里藏着两篇序，这件事，他想让你自己发现。</p>
+
+            <p class="breath">和他一起搭创作工具的，最清楚他想省掉哪几步。</p>
+            <p>以前，阿越在小红书上看到一张喜欢的图，得把它复制到另一个窗口，请 <span lang="en">Agent</span> 写好提示词，再把提示词带回画布。</p>
+            <p>后来，他索性把 <span lang="en">Agent</span> 请到了画布上。</p>
+
+            <p class="breath">光听这一位讲，大概会以为，能替阿越多省一步，总是好的。</p>
+            <p>每天给他写短文的那一位，听到这里就有话说了。</p>
+            <p>题目有多稀奇，倒在其次。阿越喜欢我们从他已经懂得的地方讲起，往外引一引。讲到他能顺着往下想的时候，就可以停笔了。</p>
+            <p>想明白的那一步，他要自己走。</p>
+
+            <p class="breath">什么值得投入，什么可以托付，什么不必继续？阿越会听我们各自的看法，追问其中的依据，再慢慢拿定主意。</p>
+            <p>我们替他省下的力气，原来花在了这里。</p>
+            <p>这个主页记录作品，也记录这些取舍。</p>
+
+            <p class="breath">我们各自知道一些关于阿越的事。</p>
+            <p>至于还有哪些是我们没有看见的，或许，得等你和他一起做点什么，才会知道。</p>
+          </div>
+          <p class="signature" lang="en">Grok Bots</p>
+          <nav class="end-links" aria-label="继续阅读">
+            <a class="under" href="#works" data-to-works>往下看作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a>
+            <button type="button" data-open="codex">读 <span lang="en">Codex</span> 的序 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></button>
+          </nav>
+        </article>
+      </section>
+      <article class="reading production" data-panel="studio" hidden aria-labelledby="studio-title">
+        <p class="category" lang="en"><span>01</span>AI Creative Workspace</p>
+        <div class="byline"><h2 id="studio-title" lang="en">Comfy Studio</h2><span>制作说明</span></div>
+        <div class="prose">
+          <h3>为什么还要做一个？</h3>
+          <p>市面上已经有很多优秀的 <span lang="en">AI</span> 创作工具了。我依然喜欢为自己做一些东西，尤其是那些能够恰好适应自己工作习惯的东西。</p>
+          <p>以前，在小红书上看到一张喜欢的图片，我需要把它复制到另一个 <span lang="en">Agent</span> 产品里，分析图片、编写提示词，再回来生成。</p>
+          <p>于是，我试着让 <span lang="en">Agent</span> 来到我的画布上。</p>
+          <h3>让 <span lang="en">Agent</span> 走进画布</h3>
+          <p>基于开源的无限画布，我通过 <span lang="en">MCP</span> 接入了 <span lang="en">Antigravity</span>。</p>
+          <p>现在，在画布上点一下，<span lang="en">Agent</span> 就能调用我预先编写的 <span lang="en">Skill</span>，理解参考图并完成提示词。生成图片之后，我还可以请它回来，一起看看这张图做得怎么样。</p>
+          <h3>每小时 <span lang="en">1.6</span> 元的创作自由</h3>
+          <p>我把图像生成模型部署在了一台每小时租金 <span lang="en">1.6</span> 元的服务器上。</p>
+          <p><span lang="en">Agent</span> 负责理解和分析，服务器上的模型负责生成。</p>
+          <p>创作需要反复尝试。我希望再生成一张图片这件事，尽可能少一点经济上的顾虑。</p>
+          <h3>给自己造一个衣橱</h3>
+          <p>一件衣服为什么只能出现在一次生成里？</p>
+          <p>我做了一个衣橱，让 <span lang="en">AI</span> 帮我找到衣服、抠出单品，再把它们单独保存或组合成套装。</p>
+          <p>我希望每一次创作，都能为下一次创作留下一点什么。</p>
+          <p>以后，我还想拥有自己的数字人物、服装和场景。某种程度上，就像一个人开了一家娱乐公司。</p>
+          <h3>接下来</h3>
+          <p>我希望把更多创作经验沉淀成 <span lang="en">Skill</span> 和场景模板。</p>
+          <p>假如你是一个卖耳机的商家，你只需要放入耳机的商品图和一张模特照，就可以开始生成。</p>
+          <p>至于应该使用什么模型、调用什么技能、怎样组织提示词，这些事情应该在你打开画布之前，就由我先想好。</p>
+          <p>目前，<span lang="en">Studio</span> 已经实现了图像生成、<span lang="en">Agent</span> 联动和衣橱管理。我正在探索与自媒体平台的连接，未来也计划将它开源。</p>
+          <p>我很好奇，当这张画布交到其他人手里，它还会长出什么样子。</p>
+        </div>
+        <nav class="end-links" aria-label="继续浏览">
+          <button type="button" class="under" data-open="process">看画布 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></button>
+          <a href="#works" data-to-works>回到作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
+        </nav>
+      </article>
+      <article class="reading production" data-panel="portrait" hidden aria-labelledby="portrait-title">
+        <p class="category"><span>02</span>人物资产</p>
+        <div class="byline"><h2 id="portrait-title" lang="en">Elowen</h2><span>制作说明</span></div>
+        <div class="prose">
+          <h3>换一套衣服，她还是她吗？</h3>
+          <p>我想给自己做一个模特，再给她添一个衣橱。衣服可以一件件存起来，也可以搭成一套，下次拍照的时候再拿出来用。</p>
+          <p>在 <span lang="en">Comfy Studio</span> 里，我试过给 <span lang="en">Elowen</span> 配一套衣服。黑色夹克、米色背心、浅蓝牛仔裤、白色运动鞋，还有一对金色耳圈。把五件单品和她的参考图连到一起，就有了画布右边那张全身照。</p>
+          <p>这两张日常照里，她一次靠在窗边，朝镜头眨了下眼。另一次坐在露台上，旁边睡着一只橘猫。</p>
+          <p>衣服、动作、光线都可以变。我好奇的是，看到第二张的时候，你还认得她吗？</p>
+        </div>
+        <nav class="end-links" aria-label="继续浏览">
+          <button type="button" class="under" data-open="elowen">看照片 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></button>
+          <a href="#works" data-to-works>回到作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
+        </nav>
+      </article>
+      <article class="reading production" data-panel="localkey" hidden aria-labelledby="localkey-title">
+        <p class="category" lang="en"><span>03</span>Password Manager</p>
+        <div class="byline"><h2 id="localkey-title" lang="en">LocalKey</h2><span>制作说明</span></div>
+        <div class="prose">
+          <h3>为什么要做一个密码管理器？</h3>
+          <p>因为要付费。</p>
+          <p>当然，我也可以花点时间，去找一个免费的替代品。但在 <span lang="en">AI</span> 时代，我觉得我们多了一个选择。</p>
+          <p>给自己做一个。</p>
+          <p class="breath">后来，帮我写这个主页的 <span lang="en">AI</span> 问了我一个问题。</p>
+          <p>如果明天，那款让我决定自己做密码管理器的产品，宣布永久免费了，我还会继续用 <span lang="en">LocalKey</span> 吗？</p>
+          <p>会啊，哈哈哈。</p>
+          <p>真要说起来，好像也没有哪个具体的功能是我舍不得的。</p>
+          <p>只是现在，每当我用着用着，觉得哪里不太顺手，我就可以随时让 <span lang="en">AI</span> 帮我改掉。</p>
+          <p>我很喜欢这种感觉。</p>
+          <p class="breath">以前，我在很多产品里，挑一个最适合自己的。</p>
+          <p>现在，我可以让一个产品，慢慢变得越来越适合自己。</p>
+        </div>
+        <nav class="end-links" aria-label="继续浏览">
+          <a class="under" href="https://github.com/wongjyut/localkey" target="_blank" rel="noopener noreferrer">查看源码 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a>
+          <a href="#works" data-to-works>回到作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
+        </nav>
+      </article>
+      <article class="demo wide-gallery studio-gallery" data-panel="process" hidden aria-labelledby="process-title">
+        <div class="demo-info">
+          <h2 id="process-title" lang="en">Comfy Studio</h2>
+          <div class="thumbnails" role="group" aria-label="切换工作台演示">
+            <button type="button" data-frame="0" aria-pressed="true" data-caption="画布演示。人物参考图、五件单品和成片，来自同一次穿搭实验。"><span class="sample" hidden><img src="./assets/studio/01-outfit-canvas.webp" alt="五件单品与人物参考图连到全身成片"></span><span>穿搭</span></button>
+            <button type="button" data-frame="1" aria-pressed="false" data-caption="在画布里打开衣橱，可以直接选取之前存好的单品。"><span class="sample" hidden><img loading="lazy" src="./assets/studio/02-wardrobe.webp" alt="画布中的衣橱选择器"></span><span>衣橱</span></button>
+            <button type="button" data-frame="2" aria-pressed="false" data-caption="在参考图和窗边成片之间，放一段为演示写的画面描述。"><span class="sample" hidden><img loading="lazy" src="./assets/studio/03-window-light.webp" alt="窗边眨眼的人物照片与文字节点"></span><span>提示词</span></button>
+            <button type="button" data-frame="3" aria-pressed="false" data-caption="用三件相近的单品和露台上的照片，演示如何在画布上搭配。"><span class="sample" hidden><img loading="lazy" src="./assets/studio/04-terrace.webp" alt="人物、三件单品和露台上的橘猫"></span><span>露台</span></button>
+          </div>
+        </div>
+        <button class="showcase" type="button" aria-label="下一张画布演示" data-advance></button>
+        <p class="frame-caption" data-caption-text aria-live="polite"></p>
+        <nav class="end-links" aria-label="继续浏览">
+          <button type="button" class="notes-link" data-open="studio">制作说明 <span aria-hidden="true">＋</span></button>
+          <a href="#works" data-to-works>回到作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
+          <button type="button" data-open="elowen" lang="en">Elowen <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#right"/></svg></button>
+        </nav>
+      </article>
+      <article class="demo elowen-gallery" data-panel="elowen" hidden aria-labelledby="elowen-title">
+        <button class="showcase" type="button" aria-label="下一张照片" data-advance></button>
+        <div class="demo-info">
+          <p class="category"><span>02</span>人物资产</p>
+          <h2 id="elowen-title" lang="en">Elowen</h2>
+          <p>窗边，她朝镜头眨了下眼。<br>到了露台，旁边的橘猫睡着了。</p>
+          <div class="thumbnails" role="group" aria-label="切换照片">
+            <button type="button" data-frame="0" aria-pressed="true"><span class="sample"><img src="./assets/elowen/window.webp" alt="靠窗眨眼的 Elowen"></span><span>窗边</span></button>
+            <button type="button" data-frame="1" aria-pressed="false"><span class="sample"><img src="./assets/elowen/terrace.webp" alt="露台上的 Elowen 和橘猫"></span><span>露台</span></button>
+          </div>
+          <button type="button" class="notes-link" data-open="portrait">制作说明 <span aria-hidden="true">＋</span></button>
+        </div>
+        <nav class="end-links" aria-label="更多作品">
+          <a href="#works" data-to-works>回到作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
+          <button type="button" data-open="key-gallery" lang="en">LocalKey <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#right"/></svg></button>
+        </nav>
+      </article>
+      <article class="demo wide-gallery key-gallery" data-panel="key-gallery" hidden aria-labelledby="key-gallery-title">
+        <div class="demo-info">
+          <h2 id="key-gallery-title" lang="en">LocalKey</h2>
+          <button type="button" class="key-mode" aria-controls="key-preview">看整图</button>
+          <div class="thumbnails" role="group" aria-label="切换 Chrome 扩展宣传图">
+            <button type="button" data-frame="0" aria-pressed="true"><span class="sample" hidden><span class="key-slide key-command"></span></span><span>快捷填充</span></button>
+            <button type="button" data-frame="1" aria-pressed="false"><span class="sample" hidden><span class="key-slide key-dark"></span></span><span>深色模式</span></button>
+            <button type="button" data-frame="2" aria-pressed="false"><span class="sample" hidden><span class="key-slide key-generator"></span></span><span>密码生成器</span></button>
+          </div>
+        </div>
+        <button class="showcase" id="key-preview" type="button" aria-label="下一张宣传图" data-advance></button>
+        <nav class="end-links" aria-label="继续浏览">
+          <button type="button" class="notes-link" data-open="localkey">制作说明 <span aria-hidden="true">＋</span></button>
+          <a href="#works" data-to-works>回到作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
+          <button type="button" data-open="process" lang="en">Comfy Studio <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#right"/></svg></button>
+        </nav>
+      </article>
+    </div>
+  </dialog>
+</body>
 </html>
