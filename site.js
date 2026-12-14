@@ -24,6 +24,7 @@
 
   function track(name, params = {}) {
     window.gtag?.('event', name, params);
+    window.trackUmami?.(name, params);
   }
 
   function recordOpen(tab, panel, trigger) {
