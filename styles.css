@@ -250,6 +250,32 @@ h1 span + span { margin-inline-start: -.066em; }
 .nap { position: absolute; bottom: calc(100% + 1px); right: 3.6%; width: clamp(74px, 8.4vw, 110px); }
 .nap img { display: block; width: 100%; height: auto; transform-origin: bottom center; transition: transform .36s; }
 
+#privacy { color: var(--secondary); font-size: 13px; padding-block: .6em; }
+#analytics-choice {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+}
+#analytics-choice .shell, #analytics-choice .shell > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5em;
+}
+#analytics-choice p { color: var(--secondary); }
+#analytics-choice a { white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+#analytics-choice button { min-width: 44px; min-height: 44px; font-weight: 600; }
+@media (max-width: 700px) {
+  #analytics-choice { font-size: 13px; padding-top: 12px; }
+  #analytics-choice .shell { flex-direction: column; align-items: end; }
+  .colophon { flex-wrap: wrap; gap: .4em 1em; }
+  #privacy { order: 1; flex-basis: 100%; text-align: left; }
+}
+
 .picture img, .studio-gallery .showcase img, .sample img {
   display: block;
   width: 100%;

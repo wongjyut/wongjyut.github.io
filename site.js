@@ -22,10 +22,39 @@
     preview.setAttribute('aria-label', '当前显示' + (art.alt || label) + '，点击查看下一张');
   }
 
-  function show(key) {
+  function track(name, params = {}) {
+    window.gtag?.('event', name, params);
+  }
+
+  function recordOpen(tab, panel, trigger) {
+    if (tab) {
+      const entry = trigger.hasAttribute('data-ear') ? 'ear'
+        : trigger.matches('.whisper') ? 'whisper'
+        : trigger.matches('.epigraph') ? 'epigraph'
+        : trigger.matches('[role="tab"]') ? 'tab' : 'next_preface';
+      const params = {
+        preface_author: tab.dataset.open === 'amy' ? 'Grok Bots' : 'Codex',
+        entry_point: entry
+      };
+      track('preface_open', params);
+      // Only deliberate opens count as discovering the ears, never hover or the first touch.
+      if (entry === 'ear' || entry === 'whisper') track('cat_ear_open', params);
+    } else {
+      const entry = trigger.closest('.production') ? 'notes'
+        : trigger.closest('.demo') ? 'preview'
+        : trigger.matches('.picture') ? 'cover' : 'card';
+      track(panel.matches('.demo') ? 'project_open' : 'project_notes_open', {
+        project_name: panel.querySelector('h2').textContent.trim(),
+        entry_point: entry
+      });
+    }
+  }
+
+  function show(key, trigger) {
     const tab = tabs.find(button => button.dataset.open === key);
     const target = panels.find(panel => panel.dataset.panel === (tab ? 'prefaces' : key));
     if (!target) return;
+    const alreadyOpen = reader.open && !target.hidden && (!tab || tab.getAttribute('aria-selected') === 'true');
     panels.forEach(panel => { panel.hidden = panel !== target; });
     if (tab) {
       for (const button of tabs) {
@@ -44,11 +73,22 @@
     if (!reader.open) reader.showModal();
     reader.scrollTop = 0;
     (tab || close).focus({ preventScroll: true });
+    if (!alreadyOpen) recordOpen(tab, target, trigger);
   }
 
   for (const button of document.querySelectorAll('[data-open]')) {
     if (!button.matches('[role="tab"]')) button.setAttribute('aria-haspopup', 'dialog');
-    button.addEventListener('click', () => show(button.dataset.open));
+    button.addEventListener('click', () => show(button.dataset.open, button));
+  }
+
+  for (const link of document.querySelectorAll('a[href^="https://github.com/wongjyut"]')) {
+    link.addEventListener('click', () => {
+      if (link.pathname === '/wongjyut/localkey') {
+        track('github_click', { project_name: 'LocalKey', entry_point: reader.contains(link) ? 'notes' : 'card' });
+      } else if (link.pathname === '/wongjyut') {
+        track('github_click', { entry_point: link.closest('footer') ? 'footer' : 'header' });
+      }
+    });
   }
 
   // A mouse can brush past either ear. Touch waits for a tap so scrolling stays quiet.
@@ -94,7 +134,7 @@
       if (ear.matches(':focus-visible')) whisper(key);
     });
     ear.addEventListener('click', event => {
-      if (event.detail === 0 || author === key) show(key);
+      if (event.detail === 0 || author === key) show(key, ear);
       else whisper(key);
     });
   }
@@ -115,7 +155,10 @@
     if (stage.contains(document.activeElement)) cat.focus({ preventScroll: true });
     whisper(null);
   });
-  cat.addEventListener('click', () => whisper(null));
+  cat.addEventListener('click', () => {
+    whisper(null);
+    track('cat_pet');
+  });
   reader.addEventListener('close', () => {
     // The close event can arrive a frame after the pointer has returned to an ear.
     if (stage.querySelector('.ear:hover')) return;
@@ -142,7 +185,7 @@
       ArrowLeft: (current - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
     if (typeof index !== 'number') return;
     event.preventDefault();
-    show(tabs[index].dataset.open);
+    show(tabs[index].dataset.open, tabs[index]);
   });
 
   const keyMode = reader.querySelector('.key-mode');
