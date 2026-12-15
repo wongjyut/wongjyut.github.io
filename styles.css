@@ -238,6 +238,8 @@ h1 span + span { margin-inline-start: -.066em; }
 .summary > span:not([lang]) { display: block; }
 .summary > span > span { display: inline-block; }
 .actions { display: flex; gap: 2.52em; align-items: baseline; margin-top: auto; }
+.localkey .actions, [data-panel="localkey"] .end-links { flex-wrap: wrap; row-gap: 1em; }
+.localkey .actions { column-gap: min(7%, 2.52em); }
 .notes-link { white-space: nowrap; font-weight: 600; }
 .notes-link span { display: inline-block; transition: transform .22s; }
 .colophon {
@@ -405,13 +407,16 @@ dialog::backdrop { background: var(--paper); }
 .frame-caption { font-size: .9em; color: var(--secondary); margin-top: -.65em; }
 .studio-gallery .showcase img { object-fit: contain; }
 .elowen-gallery .showcase {
+  position: relative;
   aspect-ratio: 2 / 3;
   width: min(100%, clamp(260px, 47svh, 510px));
   justify-self: center;
   overflow: visible;
 }
 .elowen-gallery .showcase img {
-  display: block;
+  position: absolute;
+  inset: 0;
+  margin: auto;
   max-height: 100%;
   max-width: 100%;
   object-fit: contain;
@@ -493,7 +498,7 @@ dialog::backdrop { background: var(--paper); }
   }
   .key-gallery .showcase:not(.full-artwork) .key-slide { background: var(--shot) var(--window-crop) no-repeat; }
   .wide-gallery .end-links { padding-top: 0; }
-  .localkey .actions { gap: clamp(18px, 7.4vw, 34px); }
+  .localkey .actions { column-gap: clamp(14px, 6vw, 34px); }
 }
 @media (max-width: 365px) {
   :root { --edge: 16px; }
@@ -502,6 +507,7 @@ dialog::backdrop { background: var(--paper); }
   .works-head h2 { font-size: 25px; }
   .tabs { gap: .9em; }
   .colophon { font-size: 13px; }
+  .localkey .actions { font-size: 15px; column-gap: 5vw; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

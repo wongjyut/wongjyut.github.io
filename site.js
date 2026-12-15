@@ -82,12 +82,13 @@
     button.addEventListener('click', () => show(button.dataset.open, button));
   }
 
-  for (const link of document.querySelectorAll('a[href^="https://github.com/wongjyut"]')) {
+  for (const link of document.querySelectorAll('a[href^="https://github.com/wongjyut"], a[href^="https://chromewebstore.google.com/"]')) {
     link.addEventListener('click', () => {
-      if (link.pathname === '/wongjyut/localkey') {
-        track('github_click', { project_name: 'LocalKey', entry_point: reader.contains(link) ? 'notes' : 'card' });
-      } else if (link.pathname === '/wongjyut') {
+      if (link.pathname === '/wongjyut') {
         track('github_click', { entry_point: link.closest('footer') ? 'footer' : 'header' });
+      } else if (link.closest('#localkey, [data-panel="localkey"]')) {
+        const event = link.hostname === 'chromewebstore.google.com' ? 'chrome_store_click' : 'github_click';
+        track(event, { project_name: 'LocalKey', entry_point: reader.contains(link) ? 'notes' : 'card' });
       }
     });
   }
