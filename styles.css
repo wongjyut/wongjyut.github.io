@@ -191,7 +191,7 @@ h1 span + span { margin-inline-start: -.066em; }
   from { opacity: .7; }
   to { opacity: 1; }
 }
-/* Work is shown in a two-column spread on wide screens. */
+/* The studio film spans the spread. The other works share the row below it. */
 .works {
   scroll-margin-top: 24px;
   border-top: 1px solid var(--line);
@@ -278,46 +278,31 @@ h1 span + span { margin-inline-start: -.066em; }
   #privacy { order: 1; flex-basis: 100%; text-align: left; }
 }
 
-.picture img, .studio-gallery .showcase img, .sample img {
+.studio-gallery .showcase img {
   display: block;
   width: 100%;
   height: 100%;
   min-height: 0;
   min-width: 0;
-  object-fit: cover;
+  object-fit: contain;
 }
-.diptych { display: grid; grid-template: minmax(0,1fr) / repeat(2, minmax(0,1fr)); gap: 1.5px; }
-.diptych button { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-.diptych button:focus-visible { outline: none; }
-.diptych button:focus-visible::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border: 2px solid white;
+.spotlight { grid-column: 1 / -1; }
+.spotlight .picture { aspect-ratio: 2; }
+.spotlight .picture video { object-fit: contain; }
+@media (min-width: 701px) {
+  .spotlight {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space);
+    align-items: start;
+  }
+  .spotlight .picture { grid-column: 1 / -1; margin-bottom: clamp(26px, 2.7vw, 36px); }
+  .spotlight h3:lang(en) { font-size: clamp(37px, 4.2vw, 54px); }
+  .spotlight .summary { grid-area: 2 / 2 / 5 / 3; align-self: center; padding: 0; }
+  .spotlight .actions { margin-top: 1.35em; }
 }
-.diptych img { pointer-events: none; object-position: 50% 32%; }
-/* Both states share one crop. Keep the mask aligned to the photograph at every width. */
-.gaze-portrait {
-  position: absolute;
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  left: 0;
-  top: 60%;
-  /* 60% of the 3:2 height, resolved in layout to avoid subpixel blur. */
-  margin-top: -90%;
-  pointer-events: none;
-}
-.gaze-portrait .downcast {
-  position: absolute;
-  inset: 0;
-  --eyes: radial-gradient(ellipse 16% 6% at 61.7% 33%, #000 70%, transparent);
-  -webkit-mask-image: var(--eyes);
-  mask-image: var(--eyes);
-  transition: opacity 160ms ease-in-out 180ms;
-}
-.diptych.is-raised .downcast {
-  opacity: 0;
-  transition: opacity 120ms ease-out;
+@media (min-width: 701px) and (max-width: 850px) {
+  .spotlight .summary > span:not([lang]) { display: inline; }
 }
 
 /* Both themes use the same 410 × 604 window in the 1280 × 800 store artwork. */
@@ -339,8 +324,7 @@ h1 span + span { margin-inline-start: -.066em; }
   background: var(--shot) var(--window-crop) no-repeat;
   box-shadow: 0 10px 22px -7px #19233533, 0 2px 4px #19233514;
 }
-#anchora, #localkey { scroll-margin-top: clamp(22px, 6vh, 64px); }
-#anchora:focus { outline: none; }
+.project[id] { scroll-margin-top: clamp(22px, 6vh, 64px); outline: none; }
 
 /* Native dialogs keep the underlying reading position intact. */
 html:has(dialog[open]) { overflow: hidden; }
@@ -427,25 +411,7 @@ dialog::backdrop { background: var(--paper); }
 .key-slide { width: 100%; height: 100%; background: var(--shot) center / contain no-repeat; }
 .wide-gallery .end-links { padding-top: 0; border: 0; }
 .frame-caption { font-size: .9em; color: var(--secondary); margin-top: -.65em; }
-.studio-gallery .showcase img { object-fit: contain; }
-.elowen-gallery .showcase {
-  position: relative;
-  aspect-ratio: 2 / 3;
-  width: min(100%, clamp(260px, 47svh, 510px));
-  justify-self: center;
-  overflow: visible;
-}
-.elowen-gallery .showcase img {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  max-height: 100%;
-  max-width: 100%;
-  object-fit: contain;
-  border-radius: var(--round);
-}
-.elowen-gallery .sample { grid-template: minmax(0,1fr) / minmax(0,1fr); }
-.elowen-gallery .sample img { border-radius: inherit; object-position: center 23%; }
+.studio-gallery:has([data-frame="0"][aria-pressed="true"]) .showcase { aspect-ratio: 2; }
 @media (hover: hover) {
   .epigraph:hover .credit, .whisper:hover .source { color: var(--ink); }
   .under:hover .arrow { transform: translate(2px,-2px); }
@@ -508,7 +474,6 @@ dialog::backdrop { background: var(--paper); }
   .showcase { max-width: min(40svh, 400px); justify-self: center; }
   .thumbnails { margin: 1.45em 0; }
   .demo .end-links { margin-top: 0; padding-block: 1.15em 1.65em; }
-  .elowen-gallery .showcase { width: min(100%, 33svh); max-width: none; }
   .wide-gallery .demo-info { flex-wrap: wrap; }
   .key-mode { display: block; font-size: 14px; padding: .55em 0; color: var(--secondary); }
   .wide-gallery .thumbnails { width: 100%; margin-top: 1em; gap: 0; justify-content: space-between; }
@@ -541,7 +506,7 @@ dialog::backdrop { background: var(--paper); }
 .roam-cover {
   position: relative;
   isolation: isolate;
-  background: #1b1b1b url("./assets/studio/roam.jpg") center / cover;
+  background: #1b1b1b url("./assets/studio/cat-studio.jpg") center / contain no-repeat;
 }
 .anchor-cover { background: #e8ebf0 url("./assets/anchora/poster.jpg") center / cover; }
 .roam-cover video, #roam-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -577,12 +542,12 @@ dialog::backdrop { background: var(--paper); }
   padding: 12px;
 }
 .roam-content {
-  width: min(100%, 1280px, (100dvh - 104px) * 1.6);
+  width: min(100%, var(--movie-width), (100dvh - 104px) * var(--movie-ratio));
   padding-bottom: min(28px, 2vh);
 }
 #roam-close { padding-block: 12px; font-size: clamp(14px, 1.5vw, 18px); }
 #roam-screen {
-  aspect-ratio: 8 / 5;
+  aspect-ratio: var(--movie-ratio);
   overflow: hidden;
   border-radius: var(--round);
   background: #1b1b1b;
@@ -590,7 +555,5 @@ dialog::backdrop { background: var(--paper); }
 #roam-screen video { object-fit: contain; }
 
 .demo [data-advance] { touch-action: pan-y pinch-zoom; }
-.elowen-gallery .thumbnails { grid-template-columns: repeat(3, minmax(0,1fr)); max-width: 406px; }
-.elowen-gallery .thumbnails button:last-child img { object-position: 50% 59%; }
 .studio-gallery .thumbnails { gap: clamp(14px, 2.6vw, 2em); }
 @media(max-width:700px) { .studio-gallery .thumbnails { gap: 0; } }

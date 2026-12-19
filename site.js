@@ -15,12 +15,7 @@
     const art = selected.querySelector('.sample').firstElementChild.cloneNode(true);
     const preview = panel.querySelector('[data-advance]');
     if (art instanceof HTMLImageElement) art.loading = 'eager';
-    const last = preview.firstElementChild;
-    const turn = panel.matches('.elowen-gallery') && last && last.src !== art.src;
     preview.replaceChildren(art);
-    if (turn && art.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      art.animate([{opacity: .52}, {opacity: 1}], {duration: 210, easing: 'ease-out'});
-    }
     const caption = panel.querySelector('[data-caption-text]');
     if (caption) caption.textContent = selected.dataset.caption;
     const label = selected.lastElementChild.textContent;
@@ -57,7 +52,7 @@
     }
   }
 
-  function show(key, trigger, start = 0) {
+  function show(key, trigger) {
     const tab = tabs.find(button => button.dataset.open === key);
     const target = panels.find(panel => panel.dataset.panel === (tab ? 'prefaces' : key));
     if (!target) return;
@@ -75,7 +70,7 @@
       const title = target.querySelector('h2').textContent;
       const demo = target.classList.contains('demo');
       reader.setAttribute('aria-label', title + (key === 'try-anchora' ? ' 试着改一处' : demo ? ' 预览' : ' 制作说明'));
-      if (demo) selectFrame(target, start);
+      if (demo) selectFrame(target, 0);
     }
     if (!reader.open) reader.showModal();
     reader.scrollTop = 0;
@@ -83,44 +78,9 @@
     if (!alreadyOpen) recordOpen(tab, target, trigger);
   }
 
-  // The two photos form one hover area, with a separate gallery target per photo.
-  const pair = document.querySelector('[data-gaze]');
-  const meet = () => pair.classList.add('is-raised');
-  const lower = () => pair.classList.remove('is-raised');
-  let revealOnTap = false;
-  // Moving the page under a stationary cursor shouldn't give away the interaction.
-  pair.addEventListener('pointermove', event => {
-    if (event.pointerType === 'mouse' && !event.buttons && !reader.open) meet();
-  });
-  pair.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse') lower();
-  });
-  pair.addEventListener('focusin', event => {
-    if (event.target.matches(':focus-visible')) meet();
-  });
-  pair.addEventListener('focusout', event => {
-    if (!pair.contains(event.relatedTarget)) lower();
-  });
-  document.addEventListener('pointerdown', event => {
-    const inside = pair.contains(event.target);
-    // Remember the state before a tap can move keyboard focus.
-    revealOnTap = inside && event.pointerType !== 'mouse' && !pair.classList.contains('is-raised');
-    if (!inside) lower();
-  });
-  pair.addEventListener('pointercancel', lower);
-  window.addEventListener('blur', lower);
-
   for (const button of document.querySelectorAll('[data-open]')) {
     if (!button.matches('[role="tab"]')) button.setAttribute('aria-haspopup', 'dialog');
-    button.addEventListener('click', event => {
-      // A completed tap on either half meets her gaze. Swiping past never does.
-      if (revealOnTap && event.detail && pair.contains(button)) {
-        revealOnTap = false;
-        meet();
-        return;
-      }
-      show(button.dataset.open, button, Number(button.dataset.start || 0));
-    });
+    button.addEventListener('click', () => show(button.dataset.open, button));
   }
 
   for (const link of document.querySelectorAll('a[href^="https://github.com/wongjyut"], a[href^="https://chromewebstore.google.com/"]')) {

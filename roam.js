@@ -16,7 +16,7 @@
     const toggle = cover.querySelector('.roam-toggle');
     const expand = cover.querySelector('.roam-expand');
     const studio = movie.id === 'roam';
-    const title = studio ? '画布漫游' : ' Anchora 改稿演示';
+    const title = studio ? '黑猫画布漫游' : ' Anchora 改稿演示';
     let visible = false, manual = null, enteredPlaying = false, resume = false;
     function reflect() {
       cover.classList.toggle('playing', !movie.paused);
@@ -77,6 +77,8 @@
       current = player;
       enteredPlaying = manual ?? !reduced.matches;
       viewer.setAttribute('aria-label', expand.getAttribute('aria-label'));
+      viewer.style.setProperty('--movie-width', movie.width + 'px');
+      viewer.style.setProperty('--movie-ratio', movie.width / movie.height);
       viewer.showModal();
       refresh();
       moveTo(screen);
