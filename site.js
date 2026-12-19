@@ -15,17 +15,19 @@
     const art = selected.querySelector('.sample').firstElementChild.cloneNode(true);
     const preview = panel.querySelector('[data-advance]');
     if (art instanceof HTMLImageElement) art.loading = 'eager';
+    const last = preview.firstElementChild;
+    const turn = panel.matches('.elowen-gallery') && last && last.src !== art.src;
     preview.replaceChildren(art);
+    if (turn && art.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      art.animate([{opacity: .52}, {opacity: 1}], {duration: 210, easing: 'ease-out'});
+    }
     const caption = panel.querySelector('[data-caption-text]');
     if (caption) caption.textContent = selected.dataset.caption;
     const label = selected.lastElementChild.textContent;
     preview.setAttribute('aria-label', '当前显示' + (art.alt || label) + '，点击查看下一张');
   }
 
-  function track(name, params = {}) {
-    window.gtag?.('event', name, params);
-    window.trackUmami?.(name, params);
-  }
+  const track = window.trackHomepage || (() => {});
 
   function recordOpen(tab, panel, trigger) {
     if (tab) {
@@ -42,8 +44,12 @@
       if (entry === 'ear' || entry === 'whisper') track('cat_ear_open', params);
     } else {
       const entry = trigger.closest('.production') ? 'notes'
-        : trigger.closest('.demo') ? 'preview'
-        : trigger.matches('.picture') ? 'cover' : 'card';
+        : trigger.closest('.demo, .playground') ? 'preview'
+        : trigger.closest('.picture') ? 'cover' : 'card';
+      if (panel.dataset.panel === 'try-anchora') {
+        track('anchora_try', { project_name: 'Anchora', entry_point: entry });
+        return;
+      }
       track(panel.matches('.demo') ? 'project_open' : 'project_notes_open', {
         project_name: panel.querySelector('h2').textContent.trim(),
         entry_point: entry
@@ -51,7 +57,7 @@
     }
   }
 
-  function show(key, trigger) {
+  function show(key, trigger, start = 0) {
     const tab = tabs.find(button => button.dataset.open === key);
     const target = panels.find(panel => panel.dataset.panel === (tab ? 'prefaces' : key));
     if (!target) return;
@@ -68,8 +74,8 @@
     } else {
       const title = target.querySelector('h2').textContent;
       const demo = target.classList.contains('demo');
-      reader.setAttribute('aria-label', title + (demo ? ' 预览' : ' 制作说明'));
-      if (demo) selectFrame(target, 0);
+      reader.setAttribute('aria-label', title + (key === 'try-anchora' ? ' 试着改一处' : demo ? ' 预览' : ' 制作说明'));
+      if (demo) selectFrame(target, start);
     }
     if (!reader.open) reader.showModal();
     reader.scrollTop = 0;
@@ -77,9 +83,44 @@
     if (!alreadyOpen) recordOpen(tab, target, trigger);
   }
 
+  // The two photos form one hover area, with a separate gallery target per photo.
+  const pair = document.querySelector('[data-gaze]');
+  const meet = () => pair.classList.add('is-raised');
+  const lower = () => pair.classList.remove('is-raised');
+  let revealOnTap = false;
+  // Moving the page under a stationary cursor shouldn't give away the interaction.
+  pair.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' && !event.buttons && !reader.open) meet();
+  });
+  pair.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') lower();
+  });
+  pair.addEventListener('focusin', event => {
+    if (event.target.matches(':focus-visible')) meet();
+  });
+  pair.addEventListener('focusout', event => {
+    if (!pair.contains(event.relatedTarget)) lower();
+  });
+  document.addEventListener('pointerdown', event => {
+    const inside = pair.contains(event.target);
+    // Remember the state before a tap can move keyboard focus.
+    revealOnTap = inside && event.pointerType !== 'mouse' && !pair.classList.contains('is-raised');
+    if (!inside) lower();
+  });
+  pair.addEventListener('pointercancel', lower);
+  window.addEventListener('blur', lower);
+
   for (const button of document.querySelectorAll('[data-open]')) {
     if (!button.matches('[role="tab"]')) button.setAttribute('aria-haspopup', 'dialog');
-    button.addEventListener('click', () => show(button.dataset.open, button));
+    button.addEventListener('click', event => {
+      // A completed tap on either half meets her gaze. Swiping past never does.
+      if (revealOnTap && event.detail && pair.contains(button)) {
+        revealOnTap = false;
+        meet();
+        return;
+      }
+      show(button.dataset.open, button, Number(button.dataset.start || 0));
+    });
   }
 
   for (const link of document.querySelectorAll('a[href^="https://github.com/wongjyut"], a[href^="https://chromewebstore.google.com/"]')) {
@@ -176,8 +217,9 @@
     link.addEventListener('click', event => {
       event.preventDefault();
       reader.close();
-      works.focus({ preventScroll: true });
-      works.scrollIntoView({ block: 'start' });
+      const target = document.getElementById(link.hash.slice(1)) || works;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
     });
   }
 
@@ -203,8 +245,27 @@
     frames.forEach((button, i) => {
       button.addEventListener('click', () => selectFrame(demo, i));
     });
-    demo.querySelector('[data-advance]').addEventListener('click', () => selectFrame(demo, position() + 1));
-    demo.addEventListener('keydown', event => {
+    const picture = demo.querySelector('[data-advance]');
+    let point, swiped = false;
+    picture.addEventListener('pointerdown', event => {
+      swiped = false;
+      if (event.isPrimary && event.pointerType === 'touch') point = [event.clientX, event.clientY];
+    });
+    picture.addEventListener('pointercancel', () => { point = null; });
+    picture.addEventListener('pointerup', event => {
+      if (!point || !event.isPrimary) return;
+      const dx = event.clientX - point[0], dy = event.clientY - point[1];
+      point = null;
+      if (Math.abs(dx) < Math.max(34, 1.35 * Math.abs(dy))) return;
+      swiped = true;
+      selectFrame(demo, position() + (dx < 0 ? 1 : -1));
+    });
+    picture.addEventListener('click', event => {
+      if (!swiped || !event.detail) selectFrame(demo, position() + 1);
+      swiped = false;
+    });
+    reader.addEventListener('keydown', event => {
+      if (demo.hidden || !reader.open) return;
       if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
       event.preventDefault();
       selectFrame(demo, position() + (event.key === 'ArrowLeft' ? -1 : 1));

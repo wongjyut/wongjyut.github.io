@@ -6,10 +6,13 @@
   <title>Yue Huang · 阿越</title>
   <meta name="description" content="Yue Huang（阿越）的个人主页。这里记录作品，也记录取舍。">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./styles.css?v=20261215">
-  <script defer src="./analytics.js?v=20261214b"></script>
-  <script defer src="./site.js?v=20261215"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261219">
+  <link rel="stylesheet" href="./anchora.css?v=20261219">
+  <script defer src="./analytics.js?v=20261219"></script>
+  <script defer src="./site.js?v=20261219"></script>
   <script defer src="./cat.js"></script>
+  <script defer src="./roam.js?v=20261219"></script>
+  <script defer src="./anchora.js?v=20261219"></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -67,9 +70,15 @@
       </div>
       <div class="work-grid">
         <article class="project">
-          <button type="button" class="picture" data-open="process" aria-label="查看 Comfy Studio 的画布和衣橱演示">
-            <img src="./assets/studio/01-outfit-canvas.webp" width="1600" height="1000" alt="人物和五件单品在画布上连到同一张全身成片">
-          </button>
+          <div class="picture roam-cover">
+            <video id="roam" src="./assets/studio/roam.mp4" poster="./assets/studio/roam.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="Comfy Studio 画布漫游"></video>
+            <button class="roam-toggle" type="button" aria-label="播放画布漫游" aria-controls="roam">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7Z"/></svg>
+            </button>
+            <button class="roam-expand" type="button" aria-label="放大观看 Comfy Studio 画布漫游" aria-controls="roam-viewer" aria-haspopup="dialog">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+            </button>
+          </div>
           <p class="category" lang="en"><span>01</span>AI Creative Workspace</p>
           <h3 lang="en">Comfy Studio</h3>
           <p class="summary">一个为自己打造的 <span lang="en">AI</span> 内容创作工作台。<span>从一张偶然遇见的图片开始，<span>寻找灵感、</span><span>生成图像、</span>积累属于<span>自己的创作资产。</span><span>在一张无限画布上，</span><span>和 <span lang="en">Agent</span> 一起完成创作。</span></span></p>
@@ -79,10 +88,17 @@
           </div>
         </article>
         <article class="project">
-          <button type="button" class="picture diptych" data-open="elowen" aria-label="查看 Elowen 的四张照片，从近照和夕阳开始">
-            <img src="./assets/elowen/portrait.webp" width="928" height="1664" alt="Elowen 的面部近照，她看着镜头微笑">
-            <img src="./assets/elowen/sunset.webp" width="1152" height="2048" alt="Elowen 穿着棕色针织衫，在街边闭着眼晒太阳">
-          </button>
+          <div class="picture diptych" data-gaze>
+            <button type="button" data-open="elowen" data-start="0" aria-label="查看 Elowen 在夕阳下的照片">
+              <img src="./assets/elowen/sunset.webp" width="1152" height="2048" alt="Elowen 穿着棕色针织衫，在街边闭着眼晒太阳">
+            </button>
+            <button type="button" data-open="elowen" data-start="2" aria-label="查看 Elowen 抱着黑猫的照片">
+              <span class="gaze-portrait">
+                <img src="./assets/elowen/hello.webp" width="1024" height="1536" alt="Elowen 笑着抱住黑猫">
+                <img class="downcast" src="./assets/elowen/downcast.webp" width="1024" height="1536" alt="">
+              </span>
+            </button>
+          </div>
           <p class="category"><span>02</span>人物资产</p>
           <h3 lang="en">Elowen</h3>
           <p class="summary"><span lang="en">Elowen</span> 是我创作的 <span lang="en">AI</span> 人物。<span>换了衣服、光线和场景，<span>你还能一眼认出她吗？</span></span></p>
@@ -91,13 +107,30 @@
             <button type="button" class="under" data-open="elowen">看照片 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></button>
           </div>
         </article>
+        <article class="project" id="anchora" tabindex="-1" aria-labelledby="anchora-name">
+          <div class="picture roam-cover anchor-cover">
+            <video id="revision" src="./assets/anchora/demo.mp4" poster="./assets/anchora/poster.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="Anchora 改稿演示：选中猫耳旁的两个编号，批注后交给 Agent，去掉编号"></video>
+            <button class="roam-toggle" type="button" aria-label="播放 Anchora 改稿演示" aria-controls="revision">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7Z"/></svg>
+            </button>
+            <button class="roam-expand" type="button" aria-label="放大观看 Anchora 改稿演示" aria-controls="roam-viewer" aria-haspopup="dialog">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+            </button>
+          </div>
+          <p class="category" lang="en"><span>03</span>Web Annotation Tool</p>
+          <h3 id="anchora-name" lang="en">Anchora</h3>
+          <p class="summary">一个给 <span lang="en">AI</span> 编程时代做的网页批注工具。<span>指给 <span lang="en">AI</span> 看你想改哪里，<span>再告诉它怎么改。</span></span></p>
+          <div class="actions">
+            <button type="button" class="notes-link" data-open="anchora-notes" aria-label="Anchora 制作说明">制作说明 <span aria-hidden="true">＋</span></button>
+            <button type="button" class="under" data-open="try-anchora">试着改一处 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></button>
+          </div>
+        </article>
         <article class="project localkey" id="localkey">
           <button type="button" class="picture key-cover" data-open="key-gallery" aria-label="查看 LocalKey 的三张 Chrome 扩展宣传图">
             <span class="key-window key-command" aria-hidden="true"></span>
             <span class="key-window key-dark" aria-hidden="true"></span>
           </button>
-          <div>
-            <p class="category" lang="en"><span>03</span>Password Manager</p>
+            <p class="category" lang="en"><span>04</span>Password Manager</p>
             <h3 lang="en">LocalKey</h3>
             <p class="summary">一个给自己做的离线密码管理器。<span>一份加密备份，在 <span lang="en">iOS</span>、<span>微信小程序</span>和 <span><span lang="en">Chrome</span> 扩展</span>里都能用。</span></p>
             <div class="actions">
@@ -105,7 +138,6 @@
               <a class="under" href="https://chromewebstore.google.com/detail/localkey/mfpmlcjdbeloblkjmagnfcafckhmdgme?hl=zh-CN" target="_blank" rel="noopener noreferrer" aria-label="在 Chrome 商店查看 LocalKey"><span lang="en">Chrome</span> 商店 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a>
               <a class="under" href="https://github.com/wongjyut/localkey" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 LocalKey 源码">源码 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a>
             </div>
-          </div>
         </article>
       </div>
     </section>
@@ -128,6 +160,13 @@
       </div>
     </div>
   </aside>
+
+  <dialog id="roam-viewer" aria-label="Comfy Studio 画布漫游">
+    <div class="roam-content">
+      <button id="roam-close" type="button" autofocus>关闭 <span aria-hidden="true">×</span></button>
+      <div id="roam-screen"></div>
+    </div>
+  </dialog>
 
   <dialog id="viewer" aria-label="阅读与试用">
     <div class="shell">
@@ -250,7 +289,7 @@
           <h3>换一套衣服，她还是她吗？</h3>
           <p>我想给自己做一个模特，再给她添一个衣橱。衣服可以一件件存起来，也可以搭成一套，下次拍照的时候再拿出来用。</p>
           <p>在 <span lang="en">Comfy Studio</span> 里，我试过给 <span lang="en">Elowen</span> 配一套衣服。黑色夹克、米色背心、浅蓝牛仔裤、白色运动鞋，还有一对金色耳圈。把五件单品和她的参考图连到一起，就有了画布右边那张全身照。</p>
-          <p>我把一张近照放在最前面，想让你先记住她的样子。到了街上，夕阳照在她脸上，她闭起了眼睛。在窗边，她朝镜头眨了下眼。最后一张是在露台上，旁边睡着一只橘猫。</p>
+          <p>这组三张照片里，夕阳照在她脸上，她闭起了眼睛。接着，她低下头笑了。再抬眼时，怀里多了只黑猫。</p>
           <p>衣服、动作、光线都可以变。我好奇的是，翻到最后一张，你还认得她吗？</p>
         </div>
         <nav class="end-links" aria-label="继续浏览">
@@ -258,8 +297,28 @@
           <a href="#works" data-to-works>回到作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
         </nav>
       </article>
+      <article class="reading production" data-panel="anchora-notes" hidden aria-labelledby="anchora-title">
+        <p class="category" lang="en"><span>03</span>Web Annotation Tool</p>
+        <div class="byline"><h2 id="anchora-title" lang="en">Anchora</h2><span>制作说明</span></div>
+        <div class="prose">
+          <p>我在和 <span lang="en">AI</span> 一起做网页的时候，经常会遇到一个很小的问题。</p>
+          <p>「这里往左挪一点。」</p>
+          <p>如果旁边坐着一个设计师，我伸手指一下，他大概就明白了。但面对 <span lang="en">AI</span>，我得先想办法告诉它，我说的「这里」到底是哪里。</p>
+          <p>有时候，描述一个问题花掉的时间，比解决它还长。</p>
+          <p class="breath">于是我做了 <span lang="en">Anchora</span>。</p>
+          <p>在网页上点一下，选中想改的地方，写下意见。也可以直接把文字改成自己想要的样子，看看改前和改后的区别。</p>
+          <p>等这一轮看完，再决定哪些意见交给 <span lang="en">Agent</span>，哪些留到下一轮。</p>
+          <p>至于这个元素在页面的什么位置、现在用的什么样式、这次要改一个还是一整组，<span lang="en">Anchora</span> 会帮忙把这些信息一起带过去。</p>
+          <p class="breath">我一直觉得，<span lang="en">AI</span> 已经越来越能干了。作为产品经理，我更感兴趣的是，怎样让一个人把自己的想法交给它的时候，少费一点力气，也少丢掉一点原意。</p>
+          <p>比如，让「这里」重新成为一个足够准确的词。</p>
+        </div>
+        <nav class="end-links" aria-label="继续浏览">
+          <button type="button" class="under" data-open="try-anchora">试着改一处 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></button>
+          <a href="#anchora" data-to-works>回到作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
+        </nav>
+      </article>
       <article class="reading production" data-panel="localkey" hidden aria-labelledby="localkey-title">
-        <p class="category" lang="en"><span>03</span>Password Manager</p>
+        <p class="category" lang="en"><span>04</span>Password Manager</p>
         <div class="byline"><h2 id="localkey-title" lang="en">LocalKey</h2><span>制作说明</span></div>
         <div class="prose">
           <h3>为什么要做一个密码管理器？</h3>
@@ -285,10 +344,11 @@
         <div class="demo-info">
           <h2 id="process-title" lang="en">Comfy Studio</h2>
           <div class="thumbnails" role="group" aria-label="切换工作台演示">
-            <button type="button" data-frame="0" aria-pressed="true" data-caption="画布演示。人物参考图、五件单品和成片，来自同一次穿搭实验。"><span class="sample" hidden><img src="./assets/studio/01-outfit-canvas.webp" alt="五件单品与人物参考图连到全身成片"></span><span>穿搭</span></button>
-            <button type="button" data-frame="1" aria-pressed="false" data-caption="在画布里打开衣橱，可以直接选取之前存好的单品。"><span class="sample" hidden><img loading="lazy" src="./assets/studio/02-wardrobe.webp" alt="画布中的衣橱选择器"></span><span>衣橱</span></button>
-            <button type="button" data-frame="2" aria-pressed="false" data-caption="在参考图和窗边成片之间，放一段为演示写的画面描述。"><span class="sample" hidden><img loading="lazy" src="./assets/studio/03-window-light.webp" alt="窗边眨眼的人物照片与文字节点"></span><span>提示词</span></button>
-            <button type="button" data-frame="3" aria-pressed="false" data-caption="用三件相近的单品和露台上的照片，演示如何在画布上搭配。"><span class="sample" hidden><img loading="lazy" src="./assets/studio/04-terrace.webp" alt="人物、三件单品和露台上的橘猫"></span><span>露台</span></button>
+            <button type="button" data-frame="0" aria-pressed="true" data-caption="同一个下午，从耳环到夕阳。"><span class="sample" hidden><img src="./assets/studio/roam.jpg" alt="画布里的金色耳环、Elowen、黑猫和低头微笑的照片"></span><span>全景</span></button>
+            <button type="button" data-frame="1" aria-pressed="false" data-caption="画布演示。人物参考图、五件单品和成片，来自同一次穿搭实验。"><span class="sample" hidden><img src="./assets/studio/01-outfit-canvas.webp" alt="五件单品与人物参考图连到全身成片"></span><span>穿搭</span></button>
+            <button type="button" data-frame="2" aria-pressed="false" data-caption="在画布里打开衣橱，可以直接选取之前存好的单品。"><span class="sample" hidden><img loading="lazy" src="./assets/studio/02-wardrobe.webp" alt="画布中的衣橱选择器"></span><span>衣橱</span></button>
+            <button type="button" data-frame="3" aria-pressed="false" data-caption="在参考图和窗边成片之间，放一段为演示写的画面描述。"><span class="sample" hidden><img loading="lazy" src="./assets/studio/03-window-light.webp" alt="窗边眨眼的人物照片与文字节点"></span><span>提示词</span></button>
+            <button type="button" data-frame="4" aria-pressed="false" data-caption="用三件相近的单品和露台上的照片，演示如何在画布上搭配。"><span class="sample" hidden><img loading="lazy" src="./assets/studio/04-terrace.webp" alt="人物、三件单品和露台上的橘猫"></span><span>露台</span></button>
           </div>
         </div>
         <button class="showcase" type="button" aria-label="下一张画布演示" data-advance></button>
@@ -304,17 +364,68 @@
         <div class="demo-info">
           <p class="category"><span>02</span>人物资产</p>
           <h2 id="elowen-title" lang="en">Elowen</h2>
-          <p>先看一眼她的脸。<br>再往后翻，还认得她吗？</p>
+          <p>同一个下午，三张照片。</p>
           <div class="thumbnails" role="group" aria-label="切换照片">
-            <button type="button" data-frame="0" aria-pressed="true"><span class="sample"><img src="./assets/elowen/portrait.webp" alt="Elowen 看着镜头微笑的近照"></span><span>近照</span></button>
-            <button type="button" data-frame="1" aria-pressed="false"><span class="sample"><img src="./assets/elowen/sunset.webp" alt="夕阳下闭着眼睛的 Elowen"></span><span>夕阳</span></button>
-            <button type="button" data-frame="2" aria-pressed="false"><span class="sample"><img loading="lazy" src="./assets/elowen/window.webp" alt="靠窗眨眼的 Elowen"></span><span>窗边</span></button>
-            <button type="button" data-frame="3" aria-pressed="false"><span class="sample"><img loading="lazy" src="./assets/elowen/terrace.webp" alt="露台上的 Elowen 和橘猫"></span><span>露台</span></button>
+            <button type="button" data-frame="0" aria-pressed="true"><span class="sample"><img src="./assets/elowen/sunset.webp" alt="夕阳下闭着眼睛的 Elowen"></span><span>夕阳</span></button>
+            <button type="button" data-frame="1" aria-pressed="false"><span class="sample"><img src="./assets/elowen/glance.webp" alt="夕阳里，Elowen 低头笑了"></span><span>低头</span></button>
+            <button type="button" data-frame="2" aria-pressed="false"><span class="sample"><img src="./assets/elowen/hello.webp" alt="Elowen 抱着一只毛绒黑猫，猫的尖耳朵贴着她的脸"></span><span>抬眼</span></button>
           </div>
           <button type="button" class="notes-link" data-open="portrait">制作说明 <span aria-hidden="true">＋</span></button>
         </div>
         <nav class="end-links" aria-label="更多作品">
           <a href="#works" data-to-works>回到作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
+          <button type="button" data-open="try-anchora" lang="en">Anchora <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#right"/></svg></button>
+        </nav>
+      </article>
+      <article class="playground" data-panel="try-anchora" hidden aria-labelledby="play-title">
+        <div class="play-heading">
+          <h2 id="play-title" lang="en"><img src="./assets/anchora/mark.png" width="40" height="40" alt="">Anchora</h2>
+          <p>在这张旧稿上点一下，告诉 <span lang="en">AI</span> 你想怎么改。</p>
+        </div>
+        <div class="play-grid">
+          <section class="draft-canvas" aria-label="点选旧版主页中的元素">
+            <div class="draft-window" id="draft">
+              <div class="draft-bar"><i aria-hidden="true"></i>个人主页 · 旧稿</div>
+              <div class="draft-page">
+                <div class="draft-intro">
+                  <button type="button" id="draft-name" lang="en" data-pick="刊头" aria-label="选中刊头 Yue Huang">Yue<br>Huang</button>
+                  <button type="button" id="draft-link" data-pick="看作品链接" aria-label="选中看作品链接">看作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></button>
+                </div>
+                <div class="draft-feline">
+                  <button type="button" id="draft-cat" data-pick="黑猫" aria-label="选中黑猫"><img src="./assets/anchora/cat.webp" alt="网点黑猫" width="842" height="704"></button>
+                  <button type="button" id="draft-i" data-pick="左耳编号" aria-label="选中左耳编号 i"><i>i</i></button>
+                  <button type="button" id="draft-ii" data-pick="右耳编号" aria-label="选中右耳编号 ii"><i>ii</i></button>
+                </div>
+                <div class="draft-rule">
+                  <button type="button" id="draft-works" data-pick="作品标题" aria-label="选中作品标题">作品</button>
+                  <button type="button" id="draft-quote" data-pick="序的摘句" aria-label="选中序的摘句">这个主页记录作品，也记录这些取舍。</button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <form class="annotation" id="annotation" autocomplete="off">
+            <div class="note-heading">
+              <h3>写批注</h3>
+              <button type="button" id="sample-note">填入示例</button>
+            </div>
+            <div class="locations" id="locations" aria-live="polite"></div>
+            <label class="also" id="also"><input type="checkbox" id="both" checked>同时修改另一个编号</label>
+            <textarea id="comment-text" maxlength="600" aria-label="修改意见" rows="4" required placeholder="写下你想怎么改"></textarea>
+            <button type="submit" class="main-action">预览改稿指令 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#right"/></svg></button>
+          </form>
+          <section class="annotation" id="handoff" aria-labelledby="handoff-title" hidden>
+            <div class="note-heading">
+              <h3 id="handoff-title">改稿指令</h3>
+              <button type="button" id="back-edit">返回修改</button>
+            </div>
+            <textarea id="task-output" aria-label="给 Agent 的改稿指令，可编辑" rows="8" spellcheck="false"></textarea>
+            <button type="button" class="main-action" id="copy-task" aria-live="polite">复制指令</button>
+          </section>
+          <p class="play-privacy">仅在本页预览，不会发送给 <span lang="en">Agent</span>。</p>
+        </div>
+        <nav class="end-links" aria-label="继续浏览">
+          <button type="button" class="notes-link" data-open="anchora-notes">制作说明 <span aria-hidden="true">＋</span></button>
+          <a href="#anchora" data-to-works>回到作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
           <button type="button" data-open="key-gallery" lang="en">LocalKey <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#right"/></svg></button>
         </nav>
       </article>

@@ -287,8 +287,38 @@ h1 span + span { margin-inline-start: -.066em; }
   object-fit: cover;
 }
 .diptych { display: grid; grid-template: minmax(0,1fr) / repeat(2, minmax(0,1fr)); gap: 1.5px; }
-.diptych img:first-child { object-position: 58% 30%; }
-.diptych img:last-child { object-position: 50% 32%; }
+.diptych button { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.diptych button:focus-visible { outline: none; }
+.diptych button:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 2px solid white;
+}
+.diptych img { pointer-events: none; object-position: 50% 32%; }
+/* Both states share one crop. Keep the mask aligned to the photograph at every width. */
+.gaze-portrait {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  left: 0;
+  top: 60%;
+  /* 60% of the 3:2 height, resolved in layout to avoid subpixel blur. */
+  margin-top: -90%;
+  pointer-events: none;
+}
+.gaze-portrait .downcast {
+  position: absolute;
+  inset: 0;
+  --eyes: radial-gradient(ellipse 16% 6% at 61.7% 33%, #000 70%, transparent);
+  -webkit-mask-image: var(--eyes);
+  mask-image: var(--eyes);
+  transition: opacity 160ms ease-in-out 180ms;
+}
+.diptych.is-raised .downcast {
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
 
 /* Both themes use the same 410 × 604 window in the 1280 × 800 store artwork. */
 .key-cover, .wide-gallery { --window-crop: 77.931% 50% / 312.195% auto; }
@@ -309,18 +339,10 @@ h1 span + span { margin-inline-start: -.066em; }
   background: var(--shot) var(--window-crop) no-repeat;
   box-shadow: 0 10px 22px -7px #19233533, 0 2px 4px #19233514;
 }
-@media (min-width: 701px) {
-  .localkey {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space);
-    align-items: center;
-  }
-  .key-cover { margin-bottom: 0; }
-}
+#anchora, #localkey { scroll-margin-top: clamp(22px, 6vh, 64px); }
+#anchora:focus { outline: none; }
 
-/* A single native dialog keeps the underlying reading position intact. */
+/* Native dialogs keep the underlying reading position intact. */
 html:has(dialog[open]) { overflow: hidden; }
 dialog {
   padding: 0;
@@ -338,8 +360,8 @@ dialog {
 }
 dialog::backdrop { background: var(--paper); }
 .reader-bar { position: sticky; z-index: 3; top: 0; background: var(--paper); }
-#close { display: flex; align-items: center; gap: .6em; line-height: 1; margin-inline-start: auto; }
-#close span { font: 25px/1 Arial, sans-serif; }
+#close, #roam-close { display: flex; align-items: center; gap: .6em; line-height: 1; margin-inline-start: auto; }
+#close span, #roam-close span { font: 25px/1 Arial, sans-serif; }
 .reading { max-width: 704px; margin: clamp(25px, 3.2vw, 52px) auto 0; }
 .byline { align-items: baseline; border-bottom: 1px solid var(--line); margin-bottom: 2.16em; }
 .byline h2 { padding-bottom: .46em; }
@@ -514,3 +536,61 @@ dialog::backdrop { background: var(--paper); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
+
+/* Keep the entire artwork clickable; only the pause control intercepts it. */
+.roam-cover {
+  position: relative;
+  isolation: isolate;
+  background: #1b1b1b url("./assets/studio/roam.jpg") center / cover;
+}
+.anchor-cover { background: #e8ebf0 url("./assets/anchora/poster.jpg") center / cover; }
+.roam-cover video, #roam-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.roam-cover button {
+  display: flex;
+  align-items: end;
+  justify-content: end;
+  position: absolute;
+  color: #fff;
+  padding: 7px;
+}
+.roam-expand { inset: 0; width: 100%; height: 100%; cursor: zoom-in; }
+.roam-toggle { bottom: 0; right: 44px; z-index: 1; min-width: 44px; min-height: 44px; }
+.roam-cover button svg {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  fill: currentColor;
+  border-radius: 50%;
+  background: #111c;
+  box-shadow: inset 0 0 0 1px #ffffff42;
+  transition: opacity .18s;
+}
+.roam-cover button:focus-visible { outline: none; }
+.roam-cover button:focus-visible svg { outline: 2px solid #fff; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .roam-cover.playing:not(:hover):not(:focus-within) svg { opacity: .28; }
+}
+#roam-viewer[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 12px;
+}
+.roam-content {
+  width: min(100%, 1280px, (100dvh - 104px) * 1.6);
+  padding-bottom: min(28px, 2vh);
+}
+#roam-close { padding-block: 12px; font-size: clamp(14px, 1.5vw, 18px); }
+#roam-screen {
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border-radius: var(--round);
+  background: #1b1b1b;
+}
+#roam-screen video { object-fit: contain; }
+
+.demo [data-advance] { touch-action: pan-y pinch-zoom; }
+.elowen-gallery .thumbnails { grid-template-columns: repeat(3, minmax(0,1fr)); max-width: 406px; }
+.elowen-gallery .thumbnails button:last-child img { object-position: 50% 59%; }
+.studio-gallery .thumbnails { gap: clamp(14px, 2.6vw, 2em); }
+@media(max-width:700px) { .studio-gallery .thumbnails { gap: 0; } }

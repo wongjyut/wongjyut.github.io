@@ -17,8 +17,18 @@
   let enabled = false;
   let loaded = false;
   let umamiReady = false;
+  let umamiFailed = false;
   let pageSent = false;
   const pending = [];
+
+  // All interaction tracking goes through the same consent check.
+  window.trackHomepage = (name, data = {}) => {
+    if (!enabled) return;
+    window.gtag?.('event', name, data);
+    if (umamiFailed) return;
+    if (umamiReady) sendUmami(name, data);
+    else if (pending.length < 50) pending.push([name, data]);
+  };
 
   // Use the same canonical URL and referrer as GA4, even for deep links to #works.
   function sendUmami(name, data) {
@@ -50,12 +60,7 @@
     };
     script.onerror = () => {
       pending.length = 0;
-      delete window.trackUmami;
-    };
-    window.trackUmami = (name, data) => {
-      if (!enabled) return;
-      if (umamiReady) sendUmami(name, data);
-      else if (pending.length < 50) pending.push([name, data]);
+      umamiFailed = true;
     };
     document.head.append(script);
   }
