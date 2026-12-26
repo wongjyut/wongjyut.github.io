@@ -301,9 +301,6 @@ h1 span + span { margin-inline-start: -.066em; }
   .spotlight .summary { grid-area: 2 / 2 / 5 / 3; align-self: center; padding: 0; }
   .spotlight .actions { margin-top: 1.35em; }
 }
-@media (min-width: 701px) and (max-width: 850px) {
-  .spotlight .summary > span:not([lang]) { display: inline; }
-}
 
 /* Both themes use the same 410 × 604 window in the 1280 × 800 store artwork. */
 .wide-gallery { --window-crop: 77.931% 50% / 312.195% auto; }
@@ -509,7 +506,7 @@ dialog::backdrop { background: var(--paper); }
 .roam-cover {
   position: relative;
   isolation: isolate;
-  background: #1b1b1b url("./assets/studio/cat-studio.webp") center / contain no-repeat;
+  background: #1b1b1b url("./assets/studio/wardrobe.webp") center / contain no-repeat;
 }
 .anchor-cover { background: #e8ebf0 url("./assets/anchora/poster.webp") center / cover; }
 .roam-cover video, #roam-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -537,6 +534,11 @@ dialog::backdrop { background: var(--paper); }
 .roam-cover button:focus-visible svg { outline: 2px solid #fff; outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .roam-cover.playing:not(:hover):not(:focus-within) svg { opacity: .28; }
+}
+@media (max-width: 700px) {
+  /* Keep the touch targets and leave the clothes visible on small screens. */
+  #comfy-studio .roam-cover button svg { width: 26px; height: 26px; padding: 6px; }
+  #comfy-studio .roam-cover.playing button:not(:focus-visible) svg { opacity: .60; }
 }
 #roam-viewer[open] {
   display: grid;

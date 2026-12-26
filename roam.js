@@ -49,7 +49,7 @@
     const toggle = cover.querySelector('.roam-toggle');
     const expand = cover.querySelector('.roam-expand');
     const studio = movie.id === 'roam';
-    const title = studio ? '黑猫画布漫游' : ' Anchora 改稿演示';
+    const title = studio ? ' Comfy Studio 衣橱换装演示' : ' Anchora 改稿演示';
     let manual = null, enteredPlaying = false, resume = false;
 
     // Assign only on demand and keep the same URL across rotation and zoom.
