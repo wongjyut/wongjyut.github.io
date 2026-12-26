@@ -6,10 +6,10 @@
   <title>Yue Huang · 阿越</title>
   <meta name="description" content="Yue Huang（阿越）的个人主页。这里记录作品，也记录取舍。">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./styles.css?v=wardrobe-02">
+  <link rel="stylesheet" href="./styles.css?v=we-voices-2">
   <link rel="stylesheet" href="./anchora.css?v=20261219">
   <script defer src="./analytics.js?v=20261219"></script>
-  <script defer src="./site.js?v=cat-studio"></script>
+  <script defer src="./site.js?v=we-voices-2"></script>
   <script defer src="./cat.js"></script>
   <script defer src="./roam.js?v=wardrobe-02"></script>
   <script defer src="./anchora.js?v=20261219"></script>
@@ -35,7 +35,17 @@
     <section class="masthead" aria-labelledby="name">
       <div class="nameplate">
         <h1 id="name" lang="en"><span>Yue</span> <span>Huang</span></h1>
-        <a href="#works" class="under hero-link">看作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a>
+        <div class="intro-lines">
+          <p class="tagline" lang="en"><span>What else could <em>we</em> build</span> <span>if we connected things differently?</span></p>
+          <button class="whisper" type="button" data-open="codex" aria-haspopup="dialog" inert>
+            <span class="excerpt" id="whisper-codex">认识阿越，是从他<br>让我停下来开始的。</span>
+            <span class="source"><span lang="en">Codex</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></span>
+          </button>
+          <button class="whisper" type="button" data-open="amy" aria-haspopup="dialog" inert>
+            <span class="excerpt" id="whisper-amy">我们是在不同的事情里<br>认识阿越的。</span>
+            <span class="source"><span lang="en">Grok Bots</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></span>
+          </button>
+        </div>
       </div>
       <div class="cat-stage">
         <button id="cat" type="button" aria-label="摸摸黑猫">
@@ -43,19 +53,9 @@
           <noscript><img src="./vendor/stick-it-up/black-cat.svg" alt=""></noscript>
         </button>
 
-        <div class="ears">
-          <div class="ear-zones">
-            <button type="button" class="ear left" aria-label="左耳，读 Codex 的序" data-ear="codex" aria-haspopup="dialog" aria-describedby="whisper-codex"></button>
-            <button type="button" class="ear right" aria-label="右耳，读 Grok Bots 的序" data-ear="amy" aria-haspopup="dialog" aria-describedby="whisper-amy"></button>
-          </div>
-          <button class="whisper" type="button" data-open="codex" hidden>
-            <span class="excerpt" id="whisper-codex">认识阿越，是从他<br>让我停下来开始的。</span>
-            <span class="source">序一　<span lang="en">Codex</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></span>
-          </button>
-          <button class="whisper" type="button" data-open="amy" hidden>
-            <span class="excerpt" id="whisper-amy">我们是在不同的事情里<br>认识阿越的。</span>
-            <span class="source">序二 <span lang="en">Grok Bots</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#ne"/></svg></span>
-          </button>
+        <div class="ear-zones">
+          <button type="button" class="ear left" aria-label="左耳，读 Codex 的序" data-ear="codex" aria-haspopup="dialog" aria-describedby="whisper-codex"></button>
+          <button type="button" class="ear right" aria-label="右耳，读 Grok Bots 的序" data-ear="amy" aria-haspopup="dialog" aria-describedby="whisper-amy"></button>
         </div>
       </div>
     </section>
@@ -241,8 +241,8 @@
           <h3>让 <span lang="en">Agent</span> 走进画布</h3>
           <p>基于开源的无限画布，我通过 <span lang="en">MCP</span> 接入了 <span lang="en">Antigravity</span>。</p>
           <p>现在，在画布上点一下，<span lang="en">Agent</span> 就能调用我预先编写的 <span lang="en">Skill</span>，理解参考图并完成提示词。生成图片之后，我还可以请它回来，一起看看这张图做得怎么样。</p>
-          <h3>每小时 <span lang="en">1.6</span> 元的创作自由</h3>
-          <p>我把图像生成模型部署在了一台每小时租金 <span lang="en">1.6</span> 元的服务器上。</p>
+          <h3>每小时 <span lang="en">1.6</span>&nbsp;元的创作自由</h3>
+          <p>我把图像生成模型部署在了一台每小时租金 <span lang="en">1.6</span>&nbsp;元的服务器上。</p>
           <p><span lang="en">Agent</span> 负责理解和分析，服务器上的模型负责生成。</p>
           <p>创作需要反复尝试。我希望再生成一张图片这件事，尽可能少一点经济上的顾虑。</p>
           <h3>给自己造一个衣橱</h3>

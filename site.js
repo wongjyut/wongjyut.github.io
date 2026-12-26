@@ -94,68 +94,118 @@
     });
   }
 
-  // A mouse can brush past either ear. Touch waits for a tap so scrolling stays quiet.
-  const stage = document.querySelector('.cat-stage');
+  // The ears and the text beneath the name share one interaction.
+  const hero = document.querySelector('.masthead');
   const cat = document.getElementById('cat');
-  const whispers = [...stage.querySelectorAll('.whisper')];
-  let author = null, leaveTimer, crossingTimer, rightExit;
+  const tagline = hero.querySelector('.tagline');
+  const whispers = [...hero.querySelectorAll('.whisper')];
+  const crossingDelay = 140;
+  let author = null, origin = null, restoreTimer, crossingTimer;
 
   function whisper(next) {
+    clearTimeout(restoreTimer);
     clearTimeout(crossingTimer);
-    clearTimeout(leaveTimer);
-    rightExit = null;
     if (author === next) return;
     author = next;
-    for (const note of whispers) note.hidden = note.dataset.open !== author;
+    origin = null;
+    tagline.toggleAttribute('inert', !!next);
+    for (const note of whispers) note.toggleAttribute('inert', note.dataset.open !== next);
     cat.dispatchEvent(new CustomEvent('catcue', { detail: { mode: 'ears', author } }));
   }
 
-  // The straight path from the right ear to its text can cross the left ear.
-  function headingToQuote(event) {
-    if (!rightExit || event.clientX >= rightExit.x || author !== 'amy') return false;
-    const box = stage.querySelector('.whisper:not([hidden])').getBoundingClientRect();
-    const slope = (event.clientY - rightExit.y) / (event.clientX - rightExit.x);
-    const y = event.clientY + slope * (box.right - event.clientX);
-    return y >= box.top && y <= box.bottom;
+  // Project the path from the last point inside an ear towards the quote.
+  // A slow crossing of the white space should work as well as a fast one.
+  function towardsQuote(x, y) {
+    if (!origin) return false;
+    const dx = x - origin.x, dy = y - origin.y;
+    const {left, right, top, bottom} = origin.quote;
+    const pad = 24;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      if (dx * ((left + right) / 2 - x) < 0 && (x < left || x > right)) return false;
+      const at = edge => y + (edge - x) * dy / dx;
+      return Math.min(at(left), at(right)) <= bottom + pad && Math.max(at(left), at(right)) >= top - pad;
+    }
+    if (!dy || (dy * ((top + bottom) / 2 - y) < 0 && (y < top || y > bottom))) return false;
+    const at = edge => x + (edge - y) * dx / dy;
+    return Math.min(at(top), at(bottom)) <= right + pad && Math.max(at(top), at(bottom)) >= left - pad;
   }
 
-  for (const ear of stage.querySelectorAll('[data-ear]')) {
+  function restoreFocusExcerpt() {
+    // Pointer previews temporarily override the keyboard selection.
+    const focused = hero.querySelector('.ear:focus-visible, .whisper:focus-visible');
+    whisper(focused?.dataset.ear ?? focused?.dataset.open ?? null);
+  }
+
+  function restoreSoon() {
+    clearTimeout(restoreTimer);
+    restoreTimer = setTimeout(() => {
+      if (!reader.open) restoreFocusExcerpt();
+    }, 230);
+  }
+
+  for (const ear of hero.querySelectorAll('[data-ear]')) {
     const key = ear.dataset.ear;
+    let lastPoint;
+    // With fast movement, the leave event can already be inside the opposite ear.
+    ear.addEventListener('pointermove', event => {
+      if (event.pointerType === 'mouse') lastPoint = { x: event.clientX, y: event.clientY };
+    }, { passive: true });
     ear.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse' || event.buttons || reader.open) return;
-      if (key === 'codex' && headingToQuote(event)) {
-        // One short crossing window, never restarted by motion inside the ear.
-        crossingTimer = setTimeout(() => whisper(key), 60);
+      clearTimeout(restoreTimer);
+      lastPoint = { x: event.clientX, y: event.clientY };
+      if (key !== author && towardsQuote(event.clientX, event.clientY)) {
+        // The direct path from the right ear to the byline may cross the left.
+        crossingTimer = setTimeout(() => whisper(key), crossingDelay);
       } else whisper(key);
     });
     ear.addEventListener('pointerleave', event => {
       clearTimeout(crossingTimer);
-      rightExit = key === 'amy' && event.pointerType === 'mouse'
-        ? { x: event.clientX, y: event.clientY } : null;
+      if (event.pointerType !== 'mouse' || reader.open || !author) return;
+      if (key === author && lastPoint) {
+        origin = { ...lastPoint,
+          quote: hero.querySelector('.whisper:not([inert])').getBoundingClientRect() };
+      }
+      restoreSoon();
     });
     ear.addEventListener('focus', () => {
       if (ear.matches(':focus-visible')) whisper(key);
     });
     ear.addEventListener('click', event => {
-      if (event.detail === 0 || author === key) show(key, ear);
-      else whisper(key);
+      if (event.detail === 0 || author === key || event.pointerType === 'mouse') {
+        whisper(key);
+        show(key, ear);
+      } else whisper(key);
     });
   }
 
-  stage.addEventListener('pointerenter', () => clearTimeout(leaveTimer));
-  stage.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse' && !reader.open && !stage.querySelector(':focus-visible')) {
-      leaveTimer = setTimeout(() => whisper(null), 260);
-    }
-  });
+  hero.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || reader.open || !author || !origin) return;
+    if (!towardsQuote(event.clientX, event.clientY)) return;
+    const crossing = event.target.closest('[data-ear]');
+    if (crossing) {
+      clearTimeout(crossingTimer);
+      crossingTimer = setTimeout(() => whisper(crossing.dataset.ear), crossingDelay);
+    } else restoreSoon();
+  }, { passive: true });
+  for (const note of whispers) {
+    note.addEventListener('pointerenter', () => {
+      clearTimeout(restoreTimer);
+      origin = null;
+    });
+    note.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse' && !reader.open) restoreSoon();
+    });
+  }
+
   function dismissOutside(event) {
-    if (!reader.open && !stage.contains(event.target)) whisper(null);
+    if (!reader.open && !event.target.closest('.ear, .whisper')) whisper(null);
   }
   document.addEventListener('focusin', dismissOutside);
   document.addEventListener('pointerdown', dismissOutside);
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || reader.open || !author) return;
-    if (stage.contains(document.activeElement)) cat.focus({ preventScroll: true });
+    if (hero.contains(document.activeElement)) cat.focus({ preventScroll: true });
     whisper(null);
   });
   cat.addEventListener('click', () => {
@@ -163,11 +213,7 @@
     track('cat_pet');
   });
   reader.addEventListener('close', () => {
-    // The close event can arrive a frame after the pointer has returned to an ear.
-    if (stage.querySelector('.ear:hover')) return;
-    if (!stage.contains(document.activeElement) || !document.activeElement.matches(':focus-visible')) {
-      whisper(null);
-    }
+    if (!hero.querySelector('.ear:hover')) restoreFocusExcerpt();
   });
 
   close.addEventListener('click', () => reader.close());
