@@ -6,12 +6,12 @@
   <title>Yue Huang · 阿越</title>
   <meta name="description" content="Yue Huang（阿越）的个人主页。这里记录作品，也记录取舍。">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./styles.css?v=cat-studio">
+  <link rel="stylesheet" href="./styles.css?v=mobile-video-1">
   <link rel="stylesheet" href="./anchora.css?v=20261219">
   <script defer src="./analytics.js?v=20261219"></script>
   <script defer src="./site.js?v=cat-studio"></script>
   <script defer src="./cat.js"></script>
-  <script defer src="./roam.js?v=cat-studio"></script>
+  <script defer src="./roam.js?v=mobile-video-1"></script>
   <script defer src="./anchora.js?v=20261219"></script>
 </head>
 <body id="top">
@@ -71,7 +71,7 @@
       <div class="work-grid">
         <article class="project spotlight" id="comfy-studio" tabindex="-1" aria-labelledby="comfy-name">
           <div class="picture roam-cover">
-            <video id="roam" src="./assets/studio/cat-studio.mp4" poster="./assets/studio/cat-studio.jpg" width="1920" height="960" muted loop playsinline preload="none" aria-label="Comfy Studio 黑猫画布漫游"></video>
+            <video id="roam" data-src="./assets/studio/cat-studio.mp4" data-mobile-src="./assets/studio/cat-studio-mobile.mp4" poster="./assets/studio/cat-studio.webp" width="1920" height="960" muted loop playsinline preload="none" aria-label="Comfy Studio 黑猫画布漫游"></video>
             <button class="roam-toggle" type="button" aria-label="播放黑猫画布漫游" aria-controls="roam">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7Z"/></svg>
             </button>
@@ -89,7 +89,7 @@
         </article>
         <article class="project" id="anchora" tabindex="-1" aria-labelledby="anchora-name">
           <div class="picture roam-cover anchor-cover">
-            <video id="revision" src="./assets/anchora/demo.mp4" poster="./assets/anchora/poster.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="Anchora 改稿演示：选中猫耳旁的两个编号，批注后交给 Agent，去掉编号"></video>
+            <video id="revision" data-src="./assets/anchora/demo.mp4" data-mobile-src="./assets/anchora/demo-mobile.mp4" poster="./assets/anchora/poster.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="Anchora 改稿演示：选中猫耳旁的两个编号，批注后交给 Agent，去掉编号"></video>
             <button class="roam-toggle" type="button" aria-label="播放 Anchora 改稿演示" aria-controls="revision">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7Z"/></svg>
             </button>
@@ -314,7 +314,7 @@
         <div class="demo-info">
           <h2 id="process-title" lang="en">Comfy Studio</h2>
           <div class="thumbnails" role="group" aria-label="切换工作台演示">
-            <button type="button" data-frame="0" aria-pressed="true" data-caption="这只猫从页首溜进了画布。"><span class="sample" hidden><img src="./assets/studio/cat-studio.jpg" alt="Comfy Studio 无限画布上的黑猫"></span><span>黑猫</span></button>
+            <button type="button" data-frame="0" aria-pressed="true" data-caption="这只猫从页首溜进了画布。"><span class="sample" hidden><img loading="lazy" src="./assets/studio/cat-studio.jpg" alt="Comfy Studio 无限画布上的黑猫"></span><span>黑猫</span></button>
             <button type="button" data-frame="1" aria-pressed="false" data-caption="同一个下午，从耳环到夕阳。"><span class="sample" hidden><img loading="lazy" src="./assets/studio/roam.jpg" alt="画布里的金色耳环、黑猫和人物低头微笑的照片"></span><span>夕阳</span></button>
             <button type="button" data-frame="2" aria-pressed="false" data-caption="画布演示。人物参考图、五件单品和成片，来自同一次穿搭实验。"><span class="sample" hidden><img loading="lazy" src="./assets/studio/01-outfit-canvas.webp" alt="五件单品与人物参考图连到全身成片"></span><span>穿搭</span></button>
             <button type="button" data-frame="3" aria-pressed="false" data-caption="在画布里打开衣橱，可以直接选取之前存好的单品。"><span class="sample" hidden><img loading="lazy" src="./assets/studio/02-wardrobe.webp" alt="画布中的衣橱选择器"></span><span>衣橱</span></button>
@@ -332,7 +332,7 @@
       </article>
       <article class="playground" data-panel="try-anchora" hidden aria-labelledby="play-title">
         <div class="play-heading">
-          <h2 id="play-title" lang="en"><img src="./assets/anchora/mark.png" width="40" height="40" alt="">Anchora</h2>
+          <h2 id="play-title" lang="en"><img loading="lazy" src="./assets/anchora/mark.png" width="40" height="40" alt="">Anchora</h2>
           <p>在这张旧稿上点一下，告诉 <span lang="en">AI</span> 你想怎么改。</p>
         </div>
         <div class="play-grid">
@@ -345,7 +345,7 @@
                   <button type="button" id="draft-link" data-pick="看作品链接" aria-label="选中看作品链接">看作品 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></button>
                 </div>
                 <div class="draft-feline">
-                  <button type="button" id="draft-cat" data-pick="黑猫" aria-label="选中黑猫"><img src="./assets/anchora/cat.webp" alt="网点黑猫" width="842" height="704"></button>
+                  <button type="button" id="draft-cat" data-pick="黑猫" aria-label="选中黑猫"><img loading="lazy" src="./assets/anchora/cat.webp" alt="网点黑猫" width="842" height="704"></button>
                   <button type="button" id="draft-i" data-pick="左耳编号" aria-label="选中左耳编号 i"><i>i</i></button>
                   <button type="button" id="draft-ii" data-pick="右耳编号" aria-label="选中右耳编号 ii"><i>ii</i></button>
                 </div>
