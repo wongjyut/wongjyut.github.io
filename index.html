@@ -3,8 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yue Huang · 阿越</title>
-  <meta name="description" content="Yue Huang（阿越）的个人主页。这里记录作品，也记录取舍。">
+  <title>Yue Huang · 阿越｜个人作品集</title>
+  <meta name="description" content="我是阿越（Yue Huang），喜欢给自己做些顺手的工具。这里有 AI 创作工作台 Comfy Studio、网页批注工具 Anchora 和离线密码管理器 LocalKey，也记录了做这些作品时的取舍。">
+  <link rel="canonical" href="https://wongjyut.github.io/">
+  <meta name="google-site-verification" content="6ews6VCQ-9z3LOXco7IqGl6pOBF_aXQzlchTont6kVU">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Yue Huang · 阿越">
+  <meta property="og:url" content="https://wongjyut.github.io/">
+  <meta property="og:title" content="Yue Huang · 阿越｜个人作品集">
+  <meta property="og:description" content="我是阿越。这里有我做的 Comfy Studio、Anchora 和 LocalKey，也记录了做这些作品时的取舍。">
+  <meta property="og:image" content="https://wongjyut.github.io/assets/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="白纸上，网点黑猫望向左侧分两行排印的 Yue Huang。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yue Huang · 阿越｜个人作品集">
+  <meta name="twitter:description" content="我是阿越。这里有我做的 Comfy Studio、Anchora 和 LocalKey，也记录了做这些作品时的取舍。">
+  <meta name="twitter:image" content="https://wongjyut.github.io/assets/og-cover.png">
+  <meta name="twitter:image:alt" content="白纸上，网点黑猫望向左侧分两行排印的 Yue Huang。">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://wongjyut.github.io/",
+    "name": "Yue Huang · 阿越｜个人作品集",
+    "inLanguage": "zh-Hans",
+    "image": "https://wongjyut.github.io/assets/og-cover.png",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://wongjyut.github.io/#name",
+      "name": "Yue Huang",
+      "alternateName": ["阿越", "wongjyut"],
+      "url": "https://wongjyut.github.io/",
+      "sameAs": ["https://github.com/wongjyut"]
+    },
+    "hasPart": [
+      {
+        "@type": "CreativeWork",
+        "@id": "https://wongjyut.github.io/#comfy-studio",
+        "name": "Comfy Studio",
+        "description": "在无限画布上连接模特、服装、场景和提示词的 AI 内容创作工作台。",
+        "creator": { "@id": "https://wongjyut.github.io/#name" }
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://wongjyut.github.io/#anchora",
+        "name": "Anchora",
+        "description": "为 AI 编程做的网页批注工具。选中网页元素，写下批注，生成交给 Agent 的改稿指令。",
+        "creator": { "@id": "https://wongjyut.github.io/#name" }
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://wongjyut.github.io/#localkey",
+        "name": "LocalKey",
+        "description": "离线密码管理器。在 iOS、微信小程序和 Chrome 扩展中使用同一份加密备份。",
+        "creator": { "@id": "https://wongjyut.github.io/#name" },
+        "sameAs": [
+          "https://github.com/wongjyut/localkey",
+          "https://chromewebstore.google.com/detail/localkey/mfpmlcjdbeloblkjmagnfcafckhmdgme"
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css?v=we-voices-2">
   <link rel="stylesheet" href="./anchora.css?v=20261219">
@@ -27,11 +92,11 @@
   <header class="shell bar">
     <nav aria-label="主导航">
       <a href="#works">作品</a>
-      <a lang="en" href="https://github.com/wongjyut" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a>
+      <a lang="en" href="https://github.com/wongjyut" target="_blank" rel="me noopener noreferrer">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a>
     </nav>
   </header>
 
-  <main class="shell" id="main">
+  <main class="shell" id="main" tabindex="-1">
     <section class="masthead" aria-labelledby="name">
       <div class="nameplate">
         <h1 id="name" lang="en"><span>Yue</span> <span>Huang</span></h1>
@@ -63,7 +128,7 @@
     <section class="works" id="works" tabindex="-1" aria-labelledby="works-title">
       <div class="works-head">
         <h2 id="works-title">作品</h2>
-        <button class="epigraph" data-open="amy" type="button" aria-label="这个主页记录作品，也记录这些取舍。读 Grok Bots 的序全文">
+        <button class="epigraph" data-open="amy" type="button" aria-description="读 Grok Bots 的序全文" aria-haspopup="dialog">
           <span class="quote">这个主页记录作品，也记录这些取舍。</span>
           <span class="credit">—— <span lang="en">Grok Bots</span> <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></span>
         </button>
@@ -127,11 +192,11 @@
     <a class="nap" href="#top" aria-label="回到页首"><img src="./assets/sleep.svg" width="96" height="56" alt=""></a>
     <a href="#top"><span lang="en">Yue Huang</span> / 阿越</a>
     <button id="privacy" type="button" aria-controls="analytics-choice" aria-expanded="false" hidden>隐私设置</button>
-    <a lang="en" href="https://github.com/wongjyut" target="_blank" rel="noopener noreferrer">github.com/wongjyut <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a>
+    <a lang="en" href="https://github.com/wongjyut" target="_blank" rel="me noopener noreferrer">github.com/wongjyut <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#ne"/></svg></a>
   </footer>
 
   <aside id="analytics-choice" data-counts="v1" aria-label="访问统计设置" hidden>
-    <div class="shell">
+    <div class="shell" data-nosnippet>
       <p>允许本站通过 <a lang="en" href="https://policies.google.com/technologies/partner-sites?hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Analytics</a>（使用 Cookie）、
         <a lang="en" href="https://umami.is/privacy" target="_blank" rel="noopener noreferrer">Umami</a> 和 Counts 统计访问来源和页面互动吗？
         Counts 由 <a lang="en" href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a> 托管，只保存每日汇总。数据可能在境外处理。可在页脚撤回。</p>
