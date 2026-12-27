@@ -14,12 +14,30 @@
     }
     const art = selected.querySelector('.sample').firstElementChild.cloneNode(true);
     const preview = panel.querySelector('[data-advance]');
-    if (art instanceof HTMLImageElement) art.loading = 'eager';
-    preview.replaceChildren(art);
     const caption = panel.querySelector('[data-caption-text]');
-    if (caption) caption.textContent = selected.dataset.caption;
     const label = selected.lastElementChild.textContent;
-    preview.setAttribute('aria-label', '当前显示' + (art.alt || label) + '，点击查看下一张');
+    const next = '，点击查看下一张';
+    preview.removeAttribute('data-retry');
+    if (caption) caption.textContent = selected.dataset.caption;
+
+    if (art instanceof HTMLImageElement) {
+      preview.setAttribute('aria-label', '正在加载' + label + next);
+      art.addEventListener('load', () => {
+        if (art.parentNode === preview) preview.setAttribute('aria-label', '当前显示' + art.alt + next);
+      });
+      art.addEventListener('error', () => {
+        // A slow request may finish after the visitor has moved to another frame.
+        if (art.parentNode !== preview) return;
+        preview.setAttribute('data-retry', '');
+        preview.removeAttribute('aria-label');
+        preview.textContent = '「' + label + '」加载失败，点击重试';
+        if (caption) caption.textContent = '也可以切换到其他画布。';
+      });
+      art.loading = 'eager';
+    } else {
+      preview.setAttribute('aria-label', '当前显示' + label + next);
+    }
+    preview.replaceChildren(art);
   }
 
   const track = window.trackHomepage || (() => {});
@@ -267,7 +285,9 @@
       selectFrame(demo, position() + (dx < 0 ? 1 : -1));
     });
     picture.addEventListener('click', event => {
-      if (!swiped || !event.detail) selectFrame(demo, position() + 1);
+      if (!swiped || !event.detail) {
+        selectFrame(demo, position() + (picture.hasAttribute('data-retry') ? 0 : 1));
+      }
       swiped = false;
     });
     reader.addEventListener('keydown', event => {

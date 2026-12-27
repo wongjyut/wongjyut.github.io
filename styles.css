@@ -298,7 +298,7 @@ h1 span + span { margin-inline-start: -.066em; }
   #privacy { order: 1; flex-basis: 100%; text-align: left; }
 }
 
-.studio-gallery .showcase img {
+.wide-gallery .showcase img {
   display: block;
   width: 100%;
   height: 100%;
@@ -322,11 +322,6 @@ h1 span + span { margin-inline-start: -.066em; }
   .spotlight .actions { margin-top: 1.35em; }
 }
 
-/* Both themes use the same 410 × 604 window in the 1280 × 800 store artwork. */
-.wide-gallery { --window-crop: 77.931% 50% / 312.195% auto; }
-.key-command { --shot: url("./assets/localkey/screenshot-1-command.webp"); }
-.key-dark { --shot: url("./assets/localkey/screenshot-2-dark.webp"); }
-.key-generator { --shot: url("./assets/localkey/screenshot-3-generator.webp"); }
 .key-cover {
   display: flex;
   align-items: center;
@@ -428,10 +423,16 @@ dialog::backdrop { background: var(--paper); }
 .wide-gallery .thumbnails button { padding-block: .5em; border-bottom: 2px solid transparent; }
 .wide-gallery .thumbnails [aria-pressed=true] { border-color: currentColor; }
 .wide-gallery .showcase { max-width: none; aspect-ratio: 1280 / 800; }
-.key-slide { width: 100%; height: 100%; background: var(--shot) center / contain no-repeat; }
+.showcase[data-retry] {
+  background: #f4f4f4;
+  color: #404040;
+  font-size: clamp(14px, 1.5vw, 17px);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
 .wide-gallery .end-links { padding-top: 0; border: 0; }
 .frame-caption { font-size: .9em; color: var(--secondary); margin-top: -.65em; }
-.studio-gallery:has([data-frame="0"][aria-pressed="true"]) .showcase { aspect-ratio: 2; }
+.studio-gallery:has([data-frame="5"][aria-pressed="true"]) .showcase { aspect-ratio: 2; }
 @media (hover: hover) {
   .epigraph:hover .credit, .whisper:hover .source { color: var(--ink); }
   .under:hover .arrow { transform: translate(2px,-2px); }
@@ -488,17 +489,25 @@ dialog::backdrop { background: var(--paper); }
   .demo-info h2 { margin: 8px 0 16px; }
   .showcase { max-width: min(40svh, 400px); justify-self: center; }
   .thumbnails { margin: 1.45em 0; }
-  .demo .end-links { margin-top: 0; padding-block: 1.15em 1.65em; }
+  .demo .end-links { padding-block: 1.15em 1.65em; }
   .wide-gallery .demo-info { flex-wrap: wrap; }
   .key-mode { display: block; font-size: 14px; padding: .55em 0; color: var(--secondary); }
   .wide-gallery .thumbnails { width: 100%; margin-top: 1em; gap: 0; justify-content: space-between; }
   .key-gallery .showcase:not(.full-artwork) {
+    position: relative;
     width: min(96%, clamp(268px, (100svh - 310px) * .679, 410px));
     aspect-ratio: 410 / 604;
     border-radius: 4.88% / 3.31%;
     box-shadow: 0 8px 32px -8px #19233533, 0 2px 5px #19233514;
   }
-  .key-gallery .showcase:not(.full-artwork) .key-slide { background: var(--shot) var(--window-crop) no-repeat; }
+  /* The 410 × 604 panel starts at (678, 98) in each 1280 × 800 image. */
+  .key-gallery .showcase:not(.full-artwork) img {
+    position: absolute;
+    width: calc(100% * 1280 / 410);
+    height: auto;
+    left: calc(-100% * 678 / 410);
+    top: calc(-100% * 98 / 604);
+  }
   .wide-gallery .end-links { padding-top: 0; }
   .localkey .actions { column-gap: clamp(14px, 6vw, 34px); }
 }
@@ -560,6 +569,22 @@ dialog::backdrop { background: var(--paper); }
 }
 .roam-cover button:focus-visible { outline: none; }
 .roam-cover button:focus-visible svg { outline: 2px solid #fff; outline-offset: 2px; }
+.roam-error { position: absolute; pointer-events: none; }
+.roam-error:not(:empty) {
+  inset: auto 12px 12px;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  padding: .55em 1em;
+  border-radius: 8px;
+  background: #111e;
+  color: white;
+  font-size: clamp(13px, 1.3vw, 16px);
+  text-align: center;
+}
+.roam-expand:has(+ .roam-error:not(:empty)) { cursor: pointer; }
+.roam-expand:has(+ .roam-error:not(:empty)) svg { display: none; }
+.roam-expand:focus-visible + .roam-error:not(:empty) { box-shadow: 0 0 0 2px white, 0 0 0 4px #111; }
 @media (hover: hover) and (pointer: fine) {
   .roam-cover.playing:not(:hover):not(:focus-within) svg { opacity: .28; }
 }

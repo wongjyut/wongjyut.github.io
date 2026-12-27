@@ -11,6 +11,7 @@
   const input = el('comment-text');
   const result = el('handoff');
   const output = el('task-output');
+  const copyError = el('copy-error');
   const copy = el('copy-task');
   const samples = {
     'pair': '去掉这两个编号，让人自己发现。',
@@ -32,6 +33,8 @@
   function resetCopy() {
     clearTimeout(feedbackTimer);
     copy.textContent = '复制指令';
+    output.removeAttribute('aria-invalid');
+    copyError.textContent = '';
   }
 
   function edit() {
@@ -103,6 +106,7 @@
       active.map(describe).join('\n'),
       ears.includes(selected) ? '只改选中的编号，保留猫耳原有的交互。' : '只改选中的内容，其他区域保持不变。'
     ].join('\n\n');
+    resetCopy();
     form.hidden = true;
     result.hidden = false;
     output.style.height = 'auto';
@@ -120,7 +124,12 @@
   });
   output.addEventListener('input', resetCopy);
   copy.addEventListener('click', async () => {
-    if (!output.value.trim()) { output.focus(); return; }
+    if (!output.value.trim()) {
+      output.setAttribute('aria-invalid', 'true');
+      copyError.textContent = '请先填写改稿指令，再复制。';
+      output.focus();
+      return;
+    }
     const text = output.value;
     let copied = false;
     try { await navigator.clipboard.writeText(text); copied = true; }

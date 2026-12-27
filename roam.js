@@ -26,6 +26,7 @@
     const visible = [];
     let nearest = null, best = Infinity;
     for (const p of players) {
+      if (p.failed) continue;
       const box = p.cover.getBoundingClientRect();
       const shown = Math.min(height, box.bottom) - Math.max(0, box.top);
       if (box.height <= 0 || shown < .4 * box.height) continue;
@@ -52,10 +53,19 @@
     const title = studio ? ' Comfy Studio 衣橱换装演示' : ' Anchora 改稿演示';
     let manual = null, enteredPlaying = false, resume = false;
 
-    // Assign only on demand and keep the same URL across rotation and zoom.
+    // Size the first request for its destination. Keep that source and position
+    // when moving a playing clip between the card and the viewer.
     function prepare() {
-      if (!movie.hasAttribute('src')) {
-        movie.src = compact.matches || saveData() ? movie.dataset.mobileSrc : movie.dataset.src;
+      if (movie.hasAttribute('src')) return;
+      const surface = current === player ? screen : cover;
+      const pixels = surface.getBoundingClientRect().width * window.devicePixelRatio;
+      const small = compact.matches || saveData() || pixels <= Number(movie.dataset.mobileWidth);
+      movie.src = small ? movie.dataset.mobileSrc : movie.dataset.src;
+      // The live gallery opens on the outfit canvas, not the wardrobe poster.
+      // Warm only that image once the visitor has stopped on the card.
+      if (studio && !current && !saveData()) {
+        const first = reader.querySelector('.studio-gallery [data-frame="0"] img');
+        if (first) first.loading = 'eager';
       }
     }
     function reflect() {
@@ -87,11 +97,15 @@
     }
     function play() {
       cancelStart();
-      if (!movie.paused || movie.error) return;
+      if (!movie.paused || movie.error || player.failed) return;
       prepare();
       movie.play().catch(error => {
         // A browser power policy may require a tap. Do not retry every scroll.
-        if (error?.name === 'NotAllowedError' && movie.paused) manual = false;
+        if (error.name === 'NotAllowedError') {
+          if (movie.paused) manual = false;
+        } else if (error.name !== 'AbortError') {
+          unavailable();
+        }
         reflect();
       });
     }
@@ -102,7 +116,7 @@
     function wanted() { return manual ?? (!reduced.matches && !saveData()); }
     function sync() {
       if (!wanted()) return pause();
-      if (manual || !compact.matches) return play();
+      if (manual) return play();
       if (pending || !movie.paused) return;
       if (movie.hasAttribute('src')) play();
       else pending = setTimeout(start, 180);
@@ -129,7 +143,7 @@
         play();
       }
     }
-    const player = { cover, sync, pause, restore, visibility };
+    const player = { cover, sync, pause, restore, visibility, failed: false };
     movie.muted = true;
     movie.addEventListener('play', reflect);
     movie.addEventListener('pause', reflect);
@@ -143,7 +157,7 @@
     });
 
     expand.addEventListener('click', () => {
-      if (movie.error) {
+      if (player.failed) {
         document.querySelector(studio ? '.actions [data-open="process"]' : '.actions [data-open="try-anchora"]').click();
         return;
       }
@@ -166,10 +180,17 @@
     });
 
     function unavailable() {
+      if (player.failed) return;
+      player.failed = true;
+      pause();
       if (current === player && viewer.open) viewer.close();
-      toggle.hidden = true;
-      expand.setAttribute('aria-label', studio ? '查看 Comfy Studio 的画布和衣橱演示' : '试用 Anchora');
+      const message = studio ? '视频暂时无法播放，点击查看画布' : '视频暂时无法播放，点击试用 Anchora';
+      cover.querySelector('.roam-error').textContent = message;
+      expand.setAttribute('aria-label', message);
       expand.setAttribute('aria-controls', 'viewer');
+      if (document.activeElement === toggle) expand.focus({ preventScroll: true });
+      toggle.hidden = true;
+      schedule();
     }
     movie.addEventListener('error', unavailable);
     return player;

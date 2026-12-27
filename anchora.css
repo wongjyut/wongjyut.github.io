@@ -131,6 +131,9 @@
 .annotation textarea:focus { outline: 2px solid var(--blue); outline-offset: -1px; }
 .annotation textarea::placeholder { color: #777d88; }
 #task-output { flex: 1 0 auto; min-height: 18.2em; font-size: 14px; line-height: 1.48; }
+#copy-error { font-size: 14px; color: #a02c20; }
+#copy-error:empty { position: absolute; }
+#task-output[aria-invalid="true"] { border-color: #a02c20; outline-color: #a02c20; }
 .main-action {
   display: flex;
   align-items: center;
